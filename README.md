@@ -2,6 +2,8 @@
 
 一个极简的六爻占卦单页应用。三枚铜钱，六次成卦；得本卦、变卦，按朱子《易学启蒙 · 考变占》取辞，并可跳到旁边的《周易》经传原文。
 
+**在线使用：<https://vvv0033.github.io/liuyao/>**
+
 ![起卦界面](docs/preview-cast.png)
 ![铜钱细部](docs/preview-coins.png)
 ![占得结果](docs/preview-reading.png)
