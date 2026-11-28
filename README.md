@@ -1,0 +1,165 @@
+# 六爻
+
+一个极简的六爻占卦单页应用。三枚铜钱，六次成卦；得本卦、变卦，按朱子《易学启蒙 · 考变占》取辞，并可跳到旁边的《周易》经传原文。
+
+![起卦界面](docs/preview-cast.png)
+![铜钱细部](docs/preview-coins.png)
+![占得结果](docs/preview-reading.png)
+![今译简注](docs/preview-annotations.png)
+![移动端今译](docs/preview-mobile-annotations.png)
+
+## 现在能做什么
+
+- 按一次「掷钱」，三枚铜钱 3D 抛起翻转，带可见钱缘，落定成一爻；自下而上掷六次。系统开启「减少动态效果」时改为短促的起落反馈。
+- 铜钱是矢量重绘的乾隆通宝：字面「乾隆通寶」，背面满文「寶泉」，不再用「字 / 背」两个大字代替钱面。
+- 显示本卦与变卦的卦象、卦辞、彖传、大象。
+- 按动爻数量取辞：一爻到六爻变、六爻皆静，共七种情况。
+- 变爻爻辞附小象；二爻变标主次，四爻变取变卦静爻。
+- 原文旁附自撰「今译 · 简注」，覆盖卦辞、大象、爻辞、用九用六；可在右上角开关。体例参照中华书局，但不是中华书局译注。
+- 每个卦名、卦辞、彖、象、爻辞都能跳到右侧原文对应段落，自动滚动并高亮。
+- 右侧「周易原文」包含：
+  - 六十四卦经传白文：卦辞、彖、大象、六爻爻辞、小象、用九用六、乾坤文言。
+  - 十翼附录：系辞上传、系辞下传、说卦传、序卦传、杂卦传。
+  - 上经 / 下经 / 十翼的详细目录，可按卦名、经文、篇名检索。
+- 支持桌面双栏与手机抽屉；可直接双击 `index.html` 离线打开。
+
+## 运行
+
+直接打开 `index.html` 即可。应用不依赖构建工具，也没有运行时依赖。
+
+如果想用本地服务器：
+
+```bash
+npm run serve
+# 或
+python -m http.server 8000
+```
+
+然后打开 <http://127.0.0.1:8000/>。
+
+## 分享与上线
+
+运行文件只有 `index.html`、`assets/`、`data/`，约 307 KB，适合直接做静态托管。先生成发布目录：
+
+```bash
+npm run dist
+```
+
+`dist/` 只包含运行文件；`dist/liuyao.html` 是内联所有资源的单文件版本，适合直接发给朋友。
+
+想要“打开链接就能用”，最快的是把 `dist/` 拖进 [Netlify Drop](https://app.netlify.com/drop)，登录并认领站点后得到一个公开的 `*.netlify.app` 链接。也可以使用 Cloudflare Pages、GitHub Pages，或国内腾讯云 / 阿里云静态托管。完整的步骤、构建配置和注意事项见 [DEPLOY.md](DEPLOY.md)。
+
+- Netlify：仓库已带 `netlify.toml`
+- GitHub Pages：仓库已带 `.github/workflows/deploy-pages.yml`
+- Cloudflare Pages：Build command `node scripts/build-dist.mjs`，输出目录 `dist`
+
+## 筮法约定
+
+三枚铜钱，背为阳记三，字为阴记二：
+
+| 三枚结果 | 数 | 爻 | 动静 |
+| --- | --- | --- | --- |
+| 三背 | 九 | 老阳 | 动 |
+| 三字 | 六 | 老阴 | 动 |
+| 二背一字 | 八 | 少阴 | 静 |
+| 一背二字 | 七 | 少阳 | 静 |
+
+老阳、老阴翻转，得到变卦。
+
+## 取辞规则
+
+取辞依朱熹《易学启蒙 · 考变占》：
+
+| 动爻数 | 取辞 |
+| --- | --- |
+| 0 | 本卦卦辞 |
+| 1 | 本卦动爻爻辞 |
+| 2 | 本卦两动爻爻辞，以上爻为主 |
+| 3 | 本卦与变卦卦辞，以本卦为主 |
+| 4 | 变卦两静爻爻辞，以下爻为主 |
+| 5 | 变卦唯一静爻爻辞 |
+| 6 | 乾用九、坤用六，其余取变卦卦辞 |
+
+三爻变时朱子还有“前十卦主贞，后十卦主悔”的分法；应用里简化为以本卦为主，并在结果旁注明。
+
+## 目录结构
+
+```text
+index.html                 页面
+assets/styles.css          视觉与响应式
+assets/app.js              交互、渲染、目录与检索
+assets/engine.js           掷钱、成卦、变占取辞（浏览器 / Node 共用）
+assets/coin-front.svg      重绘的乾隆通宝字面
+assets/coin-back.svg       重绘的乾隆通宝背面
+data/zhouyi.js             打包后的经传数据，供 file:// 直接加载
+sources/hexagrams.json     校勘后的六十四卦经传源数据
+sources/appendices.json    十翼附录源数据
+sources/annotations.json   自撰今译·简注源数据
+scripts/build-data.mjs     生成 data/zhouyi.js
+scripts/build-coins.py     重绘铜钱 SVG（可选，需要 fontTools、uharfbuzz）
+scripts/requirements-coins.txt  重绘铜钱所需的 Python 包
+scripts/build-dist.mjs     生成可部署的 dist/ 和单文件版
+dist/                      可直接上传的静态发布目录
+DEPLOY.md                  分享与上线步骤
+netlify.toml               Netlify 构建配置
+.github/workflows/deploy-pages.yml  GitHub Pages 自动部署
+tests/engine.test.cjs      数据完整性与起卦、取辞测试
+```
+
+重新生成数据：
+
+```bash
+npm run data
+```
+
+重绘铜钱（可选，需要 Windows 自带的楷体与 Mongolian Baiti；其他系统可通过 `LIUYAO_CN_FONT`、`LIUYAO_MN_FONT` 指定字体路径）：
+
+```bash
+python -m pip install -r scripts/requirements-coins.txt
+python scripts/build-coins.py
+```
+
+生成发布目录：
+
+```bash
+npm run dist
+```
+
+## 测试
+
+```bash
+npm test
+```
+
+测试覆盖：64 卦数据完整性、卦象与上下卦、六爻爻名、三枚铜钱的八种组合、本卦/变卦推导、七种变占取辞、十翼附录文本完整性，以及 64 卦今译是否齐全。
+
+## 底本、版权与「中华书局版」
+
+《周易》经传原文属于公有领域。本应用只收白文；另附一套本项目自撰的现代汉语「今译 · 简注」，体例参考中华书局，但不是中华书局译注，也没有复制任何现代整理本的译文、注释或版式。
+
+- 六十四卦底本：`Classical-Chinese-Text-Dataset`（wangxb96）的《周易》转录；爻辞参校《御纂周易折中》武英殿刊本（1715）；彖、象、文言与 open-iching 互校。数据整理参考 [dsh-yijing](https://github.com/Kochere/dsh-yijing) 的校勘结果。
+- 十翼附录：据 [维基文库《易传》](https://zh.wikisource.org/wiki/%E6%98%93%E5%82%B3) 转录，参校通行本。维基文库转录页按 CC BY-SA 4.0 提供；`sources/appendices.json` 中的附录文本按同一许可使用。
+- 铜钱：参考 [Wikimedia Commons 的公有领域乾隆通宝照片](https://commons.wikimedia.org/wiki/File:Coin._Qing_Dynasty._Qianlong_Tongbao._Bao_Quan._obv.jpg)重绘为 SVG，没有嵌入照片；矢量图随代码以 MIT 发布。
+- 今译·简注：本项目自撰，随代码以 MIT 发布；不是中华书局文本，仅供辅助阅读。
+- 代码：MIT。第三方署名与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+关于「中华书局版本」：中华书局现代整理本中的标点、校注、译文、版式仍有版权，不能直接内置。本应用采用王弼本（通行本）的经传白文和编次；界面和 README 都明确说明不是中华书局整理本。如果你有获得授权的电子文本，可以替换 `sources/hexagrams.json` 和 `sources/appendices.json`，再运行 `npm run data`。
+
+## 关于「今译·简注」
+
+因为中华书局的现代译注不能直接复制，本项目自撰了一套辅助阅读的今译和简注：
+
+- 覆盖六十四卦的卦辞、大象、六爻爻辞、用九用六，以及每卦一段简注。
+- 体例参照中华书局（原文在前，今译在后，另附简注），但文字全部为本项目自撰，不是中华书局译注。
+- 右侧「译注」按钮可随时开关；关闭后只显示白文。
+- 彖传、小象、文言目前保留原文，没有逐句今译。
+- 今译以直译和疏通文意为主，供阅读辅助，不作学术定本；遇到异文仍以原文和校勘说明为准。
+
+如果你有中华书局译注的授权电子文本，我仍可以按同一套结构替换或叠加。
+
+## 已知边界
+
+- 这是一个单机前端，不保存历史占卦记录。
+- 没有会员、分享图、铜钱皮肤等扩展功能。
+- 十翼附录是阅读参考，不参与起卦取辞。
+- 今译·简注是自撰辅助文本，覆盖卦辞、大象、爻辞、用九用六；彖、小象、文言保留原文。

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12100d">
+  <meta name="description" content="三枚铜钱，六掷成卦。极简六爻占卦，附周易六十四卦经传原文。">
+  <title>六爻 · 周易占卦</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="brand" aria-label="六爻">
+          <span class="brand-seal" aria-hidden="true">易</span>
+          <span class="brand-copy">
+            <strong>六爻</strong>
+            <small>ZHOU YI</small>
+          </span>
+        </div>
+        <div class="top-actions">
+          <button class="text-btn" id="methodBtn" type="button">筮法</button>
+          <button class="text-btn" id="openLibrary" type="button" aria-controls="library" aria-expanded="false">
+            <span class="library-btn-full">周易原文</span>
+            <span class="library-btn-short">原文</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="cast-view" id="castView" aria-labelledby="castTitle">
+        <div class="cast-intro">
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>三枚铜钱 · 六掷成卦<span class="rule" aria-hidden="true"></span></p>
+          <h1 id="castTitle">静心，<br>默念所问</h1>
+          <p class="intro-copy">一爻一爻来。背为阳，字为阴；老阳老阴，是动爻。</p>
+        </div>
+
+        <div class="altar">
+          <div class="coin-tray" id="coinTray">
+            <div class="coin" data-coin="1" aria-hidden="true">
+              <div class="coin-inner">
+                <div class="coin-face coin-front"><img class="coin-art" src="assets/coin-front.svg" alt="" draggable="false"></div>
+                <div class="coin-face coin-back"><img class="coin-art" src="assets/coin-back.svg" alt="" draggable="false"></div>
+              </div>
+            </div>
+            <div class="coin" data-coin="2" aria-hidden="true">
+              <div class="coin-inner">
+                <div class="coin-face coin-front"><img class="coin-art" src="assets/coin-front.svg" alt="" draggable="false"></div>
+                <div class="coin-face coin-back"><img class="coin-art" src="assets/coin-back.svg" alt="" draggable="false"></div>
+              </div>
+            </div>
+            <div class="coin" data-coin="3" aria-hidden="true">
+              <div class="coin-inner">
+                <div class="coin-face coin-front"><img class="coin-art" src="assets/coin-front.svg" alt="" draggable="false"></div>
+                <div class="coin-face coin-back"><img class="coin-art" src="assets/coin-back.svg" alt="" draggable="false"></div>
+              </div>
+            </div>
+            <div class="coin-shadow" aria-hidden="true"></div>
+          </div>
+
+          <p class="cast-readout" id="castReadout" aria-live="polite">
+            <span class="readout-step">第 <b id="stepNum">一</b> 爻</span>
+            <span class="readout-dot" aria-hidden="true"></span>
+            <span id="castResult">铜钱在案，静候一掷</span>
+          </p>
+
+          <div class="hex-preview" id="hexPreview" aria-label="已成之爻"></div>
+
+          <button class="cast-button" id="castBtn" type="button">
+            <span class="cast-button-ring" aria-hidden="true"></span>
+            <span class="cast-button-label"><span>掷</span><span>钱</span></span>
+            <span class="cast-button-count" id="castCount">0 / 6</span>
+          </button>
+          <p class="cast-hint">字面「乾隆通寶」，背面滿文「寶泉」；背为阳，字为阴。</p>
+        </div>
+      </section>
+
+      <section class="reading-view" id="readingView" aria-labelledby="readingName" hidden>
+        <header class="reading-head">
+          <button class="ghost-btn back-btn" id="restartBtn" type="button">← 再起一卦</button>
+          <div class="reading-title">
+            <p class="eyebrow">占 得</p>
+            <h2 id="readingName" tabindex="-1"></h2>
+            <p class="reading-rule" id="readingRule"></p>
+          </div>
+          <div class="reading-actions">
+            <button class="ghost-btn" id="copyBtn" type="button">复制结果</button>
+            <button class="ghost-btn" id="openLibraryResult" type="button">读原文</button>
+          </div>
+        </header>
+
+        <div class="hex-pair" id="hexPair"></div>
+        <section class="ruling" id="ruling" aria-labelledby="rulingTitle"></section>
+
+        <footer class="reading-foot">
+          <p>取辞依朱熹《易学启蒙 · 考变占》。动爻由老阳老阴变化，静爻不变。</p>
+          <p>经文为公有领域白文。编次与分篇参照王弼通行本，不含中华书局等现代整理本的标点、注释与译文。</p>
+        </footer>
+      </section>
+    </main>
+
+    <aside class="library" id="library" aria-label="周易经传原文">
+      <header class="library-head">
+        <div>
+          <p class="eyebrow">周 易</p>
+          <h2>经传原文</h2>
+        </div>
+        <div class="library-head-actions">
+          <button class="annotation-toggle" id="annotationToggle" type="button" aria-pressed="true" aria-label="显示或隐藏今译简注">译注</button>
+          <button class="icon-btn" id="closeLibrary" type="button" aria-label="收起原文">×</button>
+        </div>
+      </header>
+
+      <div class="library-search">
+        <label class="sr-only" for="libraryQuery">检索卦名或经文</label>
+        <input id="libraryQuery" type="search" placeholder="检索卦名、经文或十翼，如「乾」「潜龙」" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="library-body" id="libraryBody">
+        <nav class="toc" id="toc" aria-label="周易详细目录"></nav>
+        <article class="reader" id="reader" aria-live="polite" tabindex="-1" hidden></article>
+        <div class="search-results" id="searchResults" aria-live="polite" hidden></div>
+      </div>
+
+      <footer class="library-foot">
+        <p>六十四卦经传 · 十翼附录</p>
+        <p>白文 · 自撰今译 · 非中华书局</p>
+      </footer>
+    </aside>
+
+    <div class="scrim" id="scrim" hidden></div>
+  </div>
+
+  <dialog class="method-dialog" id="methodDialog" aria-labelledby="methodTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">筮 法</p>
+        <h2 id="methodTitle">三枚铜钱，六掷成卦</h2>
+      </div>
+      <button class="icon-btn" id="closeMethod" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <p>静心，默念所问。三枚乾隆通宝掷一次，得一爻；自下而上，掷六次成一卦。字面为「乾隆通寶」，背面为满文「寶泉」。老阳、老阴为动爻，动爻翻转，另成一卦，就是变卦。</p>
+      <div class="method-grid">
+        <div><b>三背</b><span>老阳 · 九</span><em>动</em></div>
+        <div><b>三字</b><span>老阴 · 六</span><em>动</em></div>
+        <div><b>二背一字</b><span>少阴 · 八</span><em>静</em></div>
+        <div><b>一背二字</b><span>少阳 · 七</span><em>静</em></div>
+      </div>
+      <h3>变占</h3>
+      <ol class="method-rules">
+        <li><span>六爻皆静</span>占本卦卦辞</li>
+        <li><span>一爻动</span>占本卦动爻爻辞</li>
+        <li><span>二爻动</span>占本卦两动爻，以上爻为主</li>
+        <li><span>三爻动</span>占本卦与变卦卦辞，以本卦为主</li>
+        <li><span>四爻动</span>占变卦两静爻，以下爻为主</li>
+        <li><span>五爻动</span>占变卦唯一静爻</li>
+        <li><span>六爻皆动</span>乾用九、坤用六，余卦占变卦卦辞</li>
+      </ol>
+      <p class="dialog-note">取辞依朱熹《易学启蒙 · 考变占》。经传原文为公有领域白文；中华书局等现代整理本的标点、注释、译文不在本应用中。</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/zhouyi.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

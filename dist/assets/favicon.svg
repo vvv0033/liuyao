@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#12100d"/>
+  <rect x="7" y="7" width="50" height="50" rx="3" fill="none" stroke="#c05a43" stroke-width="3"/>
+  <rect x="13" y="13" width="38" height="38" rx="1" fill="none" stroke="#c05a43" stroke-width="1" opacity=".5"/>
+  <text x="32" y="45" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="36" fill="#e3c995">易</text>
+</svg>
