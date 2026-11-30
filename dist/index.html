@@ -33,9 +33,9 @@
 
       <section class="cast-view" id="castView" aria-labelledby="castTitle">
         <div class="cast-intro">
-          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>三枚铜钱 · 六掷成卦<span class="rule" aria-hidden="true"></span></p>
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span id="modeEyebrow">三枚铜钱 · 六掷成卦</span><span class="rule" aria-hidden="true"></span></p>
           <h1 id="castTitle">静心，<br>默念所问</h1>
-          <p class="intro-copy">一爻一爻来。背为阳，字为阴；老阳老阴，是动爻。</p>
+          <p class="intro-copy" id="introCopy">一爻一爻来。背为阳，字为阴；老阳老阴，是动爻。</p>
         </div>
 
         <div class="altar">
@@ -61,6 +61,11 @@
             <div class="coin-shadow" aria-hidden="true"></div>
           </div>
 
+          <div class="yarrow-tray" id="yarrowTray" hidden>
+            <div class="yarrow-scene" id="yarrowScene" aria-hidden="true"></div>
+            <p class="yarrow-caption" id="yarrowCaption">四十九策</p>
+          </div>
+
           <p class="cast-readout" id="castReadout" aria-live="polite">
             <span class="readout-step">第 <b id="stepNum">一</b> 爻</span>
             <span class="readout-dot" aria-hidden="true"></span>
@@ -71,10 +76,16 @@
 
           <button class="cast-button" id="castBtn" type="button">
             <span class="cast-button-ring" aria-hidden="true"></span>
-            <span class="cast-button-label"><span>掷</span><span>钱</span></span>
+            <span class="cast-button-label"><span id="castActionA">掷</span><span id="castActionB">钱</span></span>
             <span class="cast-button-count" id="castCount">0 / 6</span>
           </button>
-          <p class="cast-hint">字面「乾隆通寶」，背面滿文「寶泉」；背为阳，字为阴。</p>
+          <div class="method-switch" id="methodSwitch" role="group" aria-label="起卦方式">
+            <span class="method-switch-label">起卦法</span>
+            <button class="method-choice is-active" type="button" data-method="coin" aria-pressed="true">铜钱</button>
+            <button class="method-choice" type="button" data-method="yarrow" aria-pressed="false">蓍草</button>
+          </div>
+
+          <p class="cast-hint" id="castHint">字面「乾隆通寶」，背面滿文「寶泉」；背为阳，字为阴。</p>
         </div>
       </section>
 
@@ -139,18 +150,23 @@
     <div class="dialog-head">
       <div>
         <p class="eyebrow">筮 法</p>
-        <h2 id="methodTitle">三枚铜钱，六掷成卦</h2>
+        <h2 id="methodTitle">铜钱与蓍草</h2>
       </div>
       <button class="icon-btn" id="closeMethod" type="button" aria-label="关闭">×</button>
     </div>
     <div class="dialog-body">
-      <p>静心，默念所问。三枚乾隆通宝掷一次，得一爻；自下而上，掷六次成一卦。字面为「乾隆通寶」，背面为满文「寶泉」。老阳、老阴为动爻，动爻翻转，另成一卦，就是变卦。</p>
+      <p>静心，默念所问。铜钱法三枚掷一次，得一爻；蓍草法分二、挂一、揲四、归奇，三变成一爻。都是自下而上六次成卦。</p>
+      <h3>铜钱法</h3>
       <div class="method-grid">
         <div><b>三背</b><span>老阳 · 九</span><em>动</em></div>
         <div><b>三字</b><span>老阴 · 六</span><em>动</em></div>
         <div><b>二背一字</b><span>少阴 · 八</span><em>静</em></div>
         <div><b>一背二字</b><span>少阳 · 七</span><em>静</em></div>
       </div>
+      <h3>蓍草法 · 大衍之数</h3>
+      <p>大衍之数五十，其用四十有九。每按一次「揲蓍」，应用自动完成三变：分二、挂一、揲四、归奇；三变得一爻，六爻十八变成卦。第一变挂扐五或九，第二、三变四或八；数变采用传统四象概率。</p>
+      <p class="dialog-note">蓍草法的四象概率与铜钱不同：老阳 3/16、少阴 7/16、少阳 5/16、老阴 1/16。算法依据《系辞上》「大衍之数」一节及朱熹《筮仪》所述分揲程序；数字模拟用传统概率，并为每一变生成合法的左右分策，便于显示。</p>
+
       <h3>变占</h3>
       <ol class="method-rules">
         <li><span>六爻皆静</span>占本卦卦辞</li>

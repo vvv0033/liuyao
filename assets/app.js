@@ -16,6 +16,27 @@
   const VALUE_NUM = { 6: '六', 7: '七', 8: '八', 9: '九' }
   const POSITION = ['初', '二', '三', '四', '五', '上']
 
+  const MODE = {
+    coin: {
+      eyebrow: '三枚铜钱 · 六掷成卦',
+      intro: '一爻一爻来。背为阳，字为阴；老阳老阴，是动爻。',
+      hint: '字面「乾隆通寶」，背面滿文「寶泉」；背为阳，字为阴。',
+      action: ['掷', '钱'],
+      idle: '铜钱在案，静候一掷',
+      casting: '铜钱翻转中…',
+      name: '铜钱',
+    },
+    yarrow: {
+      eyebrow: '四十九策 · 十八变成卦',
+      intro: '一爻一爻来。分二、挂一、揲四、归奇；三变成爻。',
+      hint: '大衍之数五十，其用四十有九；三变成一爻，六爻成卦。',
+      action: ['揲', '蓍'],
+      idle: '四十九策在案，静候一揲',
+      casting: '分二挂一，揲四归奇…',
+      name: '蓍草',
+    },
+  }
+
   const app = $('#app')
   const main = $('#main')
   const castView = $('#castView')
@@ -25,6 +46,16 @@
   const stepNum = $('#stepNum')
   const castResult = $('#castResult')
   const coinTray = $('#coinTray')
+  const yarrowTray = $('#yarrowTray')
+  const yarrowScene = $('#yarrowScene')
+  const yarrowCaption = $('#yarrowCaption')
+  const modeEyebrow = $('#modeEyebrow')
+  const introCopy = $('#introCopy')
+  const castHint = $('#castHint')
+  const castActionA = $('#castActionA')
+  const castActionB = $('#castActionB')
+  const methodSwitch = $('#methodSwitch')
+  const methodChoices = $$('.method-choice')
   const hexPreview = $('#hexPreview')
   const readingName = $('#readingName')
   const readingRule = $('#readingRule')
@@ -56,6 +87,7 @@
     currentAppendix: null,
     query: '',
     annotationsOn: true,
+    method: 'coin',
   }
 
   let previewRows = {}
@@ -99,6 +131,15 @@
   }
 
   function describeLine(line) {
+    if (line.yarrow) {
+      return (
+        `三变 · ${line.yarrow.remaining} 策 · ` +
+        line.kind +
+        VALUE_NUM[line.value] +
+        ' · ' +
+        (line.moving ? '动爻' : '静爻')
+      )
+    }
     return (
       line.coins.join(' · ') +
       ' · ' +
@@ -166,7 +207,11 @@
     castBtn.classList.toggle('is-casting', busy)
     castBtn.classList.toggle('is-done', state.phase === 'done')
     const next = Math.min(state.lines.length + 1, 6)
-    castBtn.setAttribute('aria-label', state.phase === 'done' ? '六爻已成' : `掷第${CN_NUM[next]}爻`)
+    const verb = state.method === 'yarrow' ? '揲' : '掷'
+    castBtn.setAttribute('aria-label', state.phase === 'done' ? '六爻已成' : `${verb}第${CN_NUM[next]}爻`)
+    methodChoices.forEach((choice) => {
+      choice.disabled = busy
+    })
   }
 
   function initialCoins() {
@@ -195,6 +240,128 @@
     })
     coinTray.classList.add('is-idle')
     coinTray.classList.remove('is-casting')
+  }
+
+  function updateMethodUI() {
+    const mode = MODE[state.method]
+    if (modeEyebrow) modeEyebrow.textContent = mode.eyebrow
+    if (introCopy) introCopy.textContent = mode.intro
+    if (castHint) castHint.textContent = mode.hint
+    if (castActionA) castActionA.textContent = mode.action[0]
+    if (castActionB) castActionB.textContent = mode.action[1]
+    coinTray.hidden = state.method !== 'coin'
+    if (yarrowTray) yarrowTray.hidden = state.method !== 'yarrow'
+    methodChoices.forEach((choice) => {
+      const active = choice.dataset.method === state.method
+      choice.classList.toggle('is-active', active)
+      choice.setAttribute('aria-pressed', String(active))
+    })
+    castView.dataset.method = state.method
+    updateButton()
+  }
+
+  function setMethod(method) {
+    if (!MODE[method] || method === state.method || state.phase === 'casting') return
+    const hadLines = state.lines.length > 0
+    state.method = method
+    updateMethodUI()
+    resetCast()
+    if (hadLines) {
+      showToast(method === 'yarrow' ? '已切换为蓍草法，重新起卦' : '已切换为铜钱法，重新起卦')
+    }
+  }
+
+  function makeYarrowStalk(index, count, extraClass) {
+    const stalk = el('i', 'yarrow-stalk' + (extraClass ? ' ' + extraClass : ''))
+    const angle = (index - (count - 1) / 2) * 0.32
+    const height = 73 + ((index * 7 + count) % 13)
+    stalk.style.setProperty('--stalk-angle', `${angle.toFixed(2)}deg`)
+    stalk.style.setProperty('--stalk-height', `${height}px`)
+    stalk.setAttribute('aria-hidden', 'true')
+    return stalk
+  }
+
+  function makeYarrowGroup(count, extraClass) {
+    const group = el('div', 'yarrow-group' + (extraClass ? ' ' + extraClass : ''))
+    for (let i = 0; i < count; i += 1) group.append(makeYarrowStalk(i, count))
+    return group
+  }
+
+  function renderYarrowIdle() {
+    if (!yarrowScene) return
+    yarrowScene.replaceChildren(makeYarrowGroup(49))
+    yarrowCaption.textContent = '四十九策'
+  }
+
+  function renderYarrowSplit(change) {
+    if (!yarrowScene) return
+    yarrowScene.replaceChildren()
+    const leftGroup = makeYarrowGroup(change.left, 'is-left')
+    const rightGroup = makeYarrowGroup(Math.max(0, change.right - 1), 'is-right')
+    const hang = makeYarrowStalk(0, 1, 'is-hang')
+    hang.style.setProperty('--stalk-angle', '0deg')
+    hang.style.setProperty('--stalk-height', '85px')
+    yarrowScene.append(leftGroup, hang, rightGroup)
+    yarrowCaption.textContent = `${CN_NUM[change.change]}变 · 左 ${change.left} · 右 ${change.right} · 挂一`
+    return { leftGroup, rightGroup, hang }
+  }
+
+  function markYarrowRemainders(parts, change) {
+    if (!parts) return
+    const leftStalks = Array.from(parts.leftGroup.children)
+    const rightStalks = Array.from(parts.rightGroup.children)
+    if (change.leftRemainder > 0) {
+      leftStalks.slice(-change.leftRemainder).forEach((stalk) => stalk.classList.add('is-remainder'))
+    }
+    if (change.rightRemainder > 0) {
+      rightStalks.slice(-change.rightRemainder).forEach((stalk) => stalk.classList.add('is-remainder'))
+    }
+    parts.hang.classList.add('is-remainder')
+  }
+
+  function renderYarrowRemaining(count) {
+    if (!yarrowScene) return
+    yarrowScene.replaceChildren(makeYarrowGroup(count))
+    yarrowCaption.textContent = `三变 · ${count} 策`
+  }
+
+  async function animateYarrowLine(line, pos) {
+    for (const change of line.yarrow.changes) {
+      const parts = renderYarrowSplit(change)
+      setReadout(pos, `${CN_NUM[change.change]}变 · 分二挂一，揲四归奇…`)
+      await wait(reducedMotion() ? 80 : 360)
+      markYarrowRemainders(parts, change)
+      yarrowCaption.textContent = `${CN_NUM[change.change]}变 · 左 ${change.left} · 右 ${change.right} · 去 ${change.removed} · 余 ${change.remaining}`
+      setReadout(pos, `${CN_NUM[change.change]}变 · 去 ${change.removed} 策，余 ${change.remaining} 策`)
+      await wait(reducedMotion() ? 100 : 240)
+    }
+    renderYarrowRemaining(line.yarrow.remaining)
+  }
+
+  async function handleYarrowCast() {
+    if (state.phase !== 'idle') return
+    const pos = state.lines.length + 1
+    const line = engineAPI.castYarrowLine()
+    state.phase = 'casting'
+    updateButton()
+    setReadout(pos, MODE.yarrow.casting)
+    await animateYarrowLine(line, pos)
+
+    state.lines.push({ ...line, pos })
+    paintPreview()
+    setReadout(pos, describeLine(line), line.moving ? 'is-moving' : '')
+    state.phase = 'idle'
+    if (state.lines.length === 6) {
+      state.phase = 'done'
+      updateButton()
+      castResult.textContent = '六爻已成，正在成卦…'
+      castResult.classList.remove('is-moving')
+      castResult.classList.add('is-done')
+      await wait(reducedMotion() ? 190 : 620)
+      finishReading()
+    } else {
+      updateButton()
+    }
   }
 
   /* -------------------------------------------------------------- casting */
@@ -338,6 +505,7 @@
   }
 
   async function handleCast() {
+    if (state.method === 'yarrow') return handleYarrowCast()
     if (state.phase !== 'idle') return
 
     const pos = state.lines.length + 1
@@ -392,6 +560,7 @@
 
     const movingNames = reading.lines.filter((line) => line.moving).map((line) => line.name)
     readingRule.textContent =
+      `${MODE[state.method].name} · ` +
       reading.ruling.name +
       ' · ' +
       reading.ruling.short +
@@ -583,9 +752,15 @@
     ruling.replaceChildren()
     copyBtn.disabled = false
     copyBtn.textContent = '复制结果'
-    setReadout(1, '铜钱在案，静候一掷')
-    initialCoins()
+    if (state.method === 'yarrow') {
+      renderYarrowIdle()
+      setReadout(1, MODE.yarrow.idle)
+    } else {
+      initialCoins()
+      setReadout(1, MODE.coin.idle)
+    }
     paintPreview()
+    updateMethodUI()
     updateButton()
     main.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
     window.setTimeout(() => castBtn.focus({ preventScroll: true }), 320)
@@ -1191,7 +1366,7 @@
   function buildCopyText(reading) {
     const parts = []
     parts.push(
-      `六爻 · ${reading.ben.fullName}` +
+      `六爻 · ${MODE[state.method].name} · ${reading.ben.fullName}` +
         (reading.changed ? ` 之 ${reading.bian.fullName}` : '（六爻皆静）'),
     )
     parts.push(`${reading.ruling.name} · ${reading.ruling.short}`)
@@ -1268,6 +1443,10 @@
 
   castBtn.addEventListener('click', handleCast)
   restartBtn.addEventListener('click', resetCast)
+  methodSwitch.addEventListener('click', (event) => {
+    const choice = event.target.closest('.method-choice')
+    if (choice) setMethod(choice.dataset.method)
+  })
   copyBtn.addEventListener('click', copyReading)
   methodBtn.addEventListener('click', () => {
     if (typeof methodDialog.showModal === 'function') methodDialog.showModal()
@@ -1378,14 +1557,16 @@
 
   scrim.hidden = false
   initialCoins()
+  renderYarrowIdle()
   buildPreview()
   renderToc()
+  updateMethodUI()
   if (annotationToggle) {
     const hasAnnotations = data.annotations && Object.keys(data.annotations).length > 0
     annotationToggle.hidden = !hasAnnotations
     setAnnotations(true)
   }
-  setReadout(1, '铜钱在案，静候一掷')
+  setReadout(1, MODE.coin.idle)
   updateButton()
   updateLibraryButton()
   refreshDocumentView()

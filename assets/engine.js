@@ -88,6 +88,109 @@
     return Math.random() < 0.5 ? 0 : 1
   }
 
+  /** Uniform integer in [0, maxExclusive). Uses rejection sampling; no modulo bias. */
+  function rawInt(maxExclusive) {
+    if (!Number.isInteger(maxExclusive) || maxExclusive <= 0) {
+      throw new Error('rawInt 需要正整数上界')
+    }
+    if (maxExclusive === 1) return 0
+    const c = typeof globalThis !== 'undefined' ? globalThis.crypto : null
+    if (c && typeof c.getRandomValues === 'function') {
+      const buf = new Uint32Array(1)
+      const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive
+      do {
+        c.getRandomValues(buf)
+      } while (buf[0] >= limit)
+      return buf[0] % maxExclusive
+    }
+    return Math.floor(Math.random() * maxExclusive)
+  }
+
+  function remainderByFour(n) {
+    if (n <= 0) return 0
+    return n % 4 || 4
+  }
+
+  /**
+   * 大衍筮法的一变。
+   *
+   * 传世四象概率为：老阳 3/16、少阴 7/16、少阳 5/16、老阴 1/16。
+   * 数字模拟采用这个传统概率模型：第一变挂扐取 5 或 9（3:1），
+   * 第二、三变取 4 或 8（1:1）；再从符合该挂扐数的分法中随机取一种，
+   * 所以界面上仍能显示每一次真实的左/右策数与余策。
+   */
+  function chooseRemoval(changeIndex, rngInt) {
+    if (changeIndex === 0) return rngInt(4) === 0 ? 9 : 5
+    return rngInt(2) === 0 ? 4 : 8
+  }
+
+  function splitForRemoval(total, removed, rngInt) {
+    const candidates = []
+    for (let left = 1; left < total; left += 1) {
+      const right = total - left
+      const leftRemainder = remainderByFour(left)
+      const rightRemainder = remainderByFour(right - 1)
+      if (1 + leftRemainder + rightRemainder === removed) candidates.push(left)
+    }
+    if (!candidates.length) throw new Error(`没有符合 ${removed} 策挂扐的分法`)
+    const left = candidates[rngInt(candidates.length)]
+    const right = total - left
+    return {
+      total,
+      left,
+      right,
+      hang: 1,
+      leftRemainder: remainderByFour(left),
+      rightRemainder: remainderByFour(right - 1),
+      removed,
+      remaining: total - removed,
+    }
+  }
+
+  function yarrowChange(total, changeIndex, rngInt) {
+    if (total < 4) throw new Error('蓍草余策不足')
+    const randomInt = typeof rngInt === 'function' ? rngInt : rawInt
+    const removed = chooseRemoval(changeIndex, randomInt)
+    return splitForRemoval(total, removed, randomInt)
+  }
+
+  /** 三变成一爻。剩余的策数除以四，得 6/7/8/9。 */
+  function castYarrowLine(rngInt) {
+    const randomInt = typeof rngInt === 'function' ? rngInt : rawInt
+    let total = 49
+    const changes = []
+    for (let i = 0; i < 3; i += 1) {
+      const change = yarrowChange(total, i, randomInt)
+      changes.push({ change: i + 1, ...change })
+      total = change.remaining
+    }
+    const value = total / 4
+    const kind = LINE_KIND[value]
+    if (!kind) throw new Error(`蓍草得数异常：${total}`)
+    return {
+      coins: [],
+      value,
+      kind: kind.name,
+      yin: kind.yin,
+      moving: kind.moving,
+      mark: kind.mark,
+      yarrow: {
+        changes,
+        remaining: total,
+      },
+    }
+  }
+
+
+  function castYarrowSix(rngInt) {
+    const randomInt = typeof rngInt === 'function' ? rngInt : rawInt
+    const lines = []
+    for (let i = 0; i < 6; i += 1) {
+      lines.push({ pos: i + 1, ...castYarrowLine(randomInt) })
+    }
+    return lines
+  }
+
   function castLine(rng) {
     const randomBit = typeof rng === 'function' ? rng : rawBit
     const bits = [randomBit(), randomBit(), randomBit()]
@@ -275,6 +378,10 @@
       return readingFromLines(castSix(rng))
     }
 
+    function castYarrowReading(rngInt) {
+      return readingFromLines(castYarrowSix(rngInt))
+    }
+
     return {
       data,
       hexagrams: data.hexagrams,
@@ -284,6 +391,7 @@
       selectTexts,
       readingFromLines,
       castReading,
+      castYarrowReading,
     }
   }
 
@@ -293,6 +401,10 @@
     RULES,
     castLine,
     castSix,
+    castYarrowLine,
+    castYarrowSix,
+    yarrowChange,
+    rawInt,
     lineName,
     createEngine,
   }

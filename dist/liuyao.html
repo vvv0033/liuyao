@@ -712,6 +712,186 @@ button:disabled {
   text-align: center;
 }
 
+
+/* --------------------------------------------------------------- yarrow */
+
+.yarrow-tray {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 390px;
+  padding: 42px 8px 28px;
+  margin-bottom: 2px;
+}
+
+.yarrow-tray::before {
+  content: "";
+  position: absolute;
+  right: 11%;
+  bottom: 20px;
+  left: 11%;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.62), transparent 72%);
+  filter: blur(7px);
+}
+
+.yarrow-tray::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  bottom: 30px;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 166, 106, 0.22), transparent);
+}
+
+.yarrow-scene {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+  height: 124px;
+}
+
+.yarrow-group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.3px;
+  height: 97px;
+}
+
+.yarrow-stalk {
+  position: relative;
+  display: block;
+  width: 2px;
+  height: var(--stalk-height, 82px);
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(180deg, #e4c891 0%, #c39a58 42%, #a1743d 72%, #6d4923 100%);
+  box-shadow: 0 0 3px rgba(200, 166, 106, 0.08);
+  opacity: 0.92;
+  transform: rotate(var(--stalk-angle, 0deg));
+  transform-origin: 50% 100%;
+  transition:
+    opacity 300ms ease,
+    transform 320ms var(--ease),
+    background 300ms ease,
+    height 320ms var(--ease);
+  animation: stalk-in 320ms var(--ease);
+}
+
+.yarrow-stalk.is-hang {
+  height: 85px;
+  align-self: flex-start;
+  margin-top: 0;
+  background: linear-gradient(180deg, #f4dda8 0%, #d5ad69 42%, #a5783e 74%, #6d4923 100%);
+  box-shadow: 0 0 8px rgba(200, 166, 106, 0.18);
+}
+
+.yarrow-stalk.is-hang::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 6px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  opacity: 0.8;
+}
+
+.yarrow-stalk.is-hang::after {
+  content: "";
+  position: absolute;
+  top: 37%;
+  left: -3px;
+  width: 8px;
+  height: 1px;
+  background: var(--cinnabar);
+  opacity: 0.72;
+}
+
+.yarrow-stalk.is-remainder {
+  background: var(--cinnabar);
+  opacity: 0;
+  transform: translateY(-13px) rotate(var(--stalk-angle, 0deg));
+}
+
+.yarrow-caption {
+  position: relative;
+  z-index: 1;
+  min-height: 1.6em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.yarrow-caption b {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.method-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 18px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(200, 166, 106, 0.028);
+}
+
+.method-switch-label {
+  padding: 0 7px 0 4px;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.method-choice {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--faint);
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.method-choice:hover {
+  color: var(--paper-dim);
+}
+
+.method-choice.is-active {
+  background: rgba(200, 166, 106, 0.14);
+  color: var(--gold-bright);
+}
+
+@keyframes stalk-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(var(--stalk-angle, 0deg));
+  }
+  to {
+    opacity: 0.92;
+    transform: translateY(0) rotate(var(--stalk-angle, 0deg));
+  }
+}
+
 /* ----------------------------------------------------------- reading view */
 
 .reading-view {
@@ -2288,6 +2468,31 @@ body.annotations-off .annotation-credit {
     padding-bottom: 30px;
   }
 
+  .yarrow-tray {
+    padding-top: 30px;
+    padding-bottom: 24px;
+  }
+
+  .yarrow-scene {
+    height: 112px;
+  }
+
+  .yarrow-group {
+    height: 88px;
+  }
+
+  .yarrow-stalk {
+    height: var(--stalk-height, 74px);
+  }
+
+  .yarrow-stalk.is-hang {
+    height: 78px;
+  }
+
+  .method-switch {
+    margin-top: 14px;
+  }
+
   .hex-preview {
     margin: 22px 0 26px;
   }
@@ -2490,6 +2695,49 @@ body.annotations-off .annotation-credit {
     height: 56px;
   }
 
+  .yarrow-tray {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .yarrow-scene {
+    height: 78px;
+  }
+
+  .yarrow-group {
+    height: 62px;
+  }
+
+  .yarrow-stalk {
+    height: var(--stalk-height, 52px);
+  }
+
+  .yarrow-stalk.is-hang {
+    height: 58px;
+  }
+
+  .yarrow-caption {
+    margin-top: 4px;
+    font-size: 9px;
+  }
+
+  .cast-view[data-method="yarrow"] .hex-preview {
+    margin: 8px 0 10px;
+  }
+
+  .cast-view[data-method="yarrow"] .cast-button {
+    width: 86px;
+    height: 86px;
+  }
+
+  .cast-view[data-method="yarrow"] .cast-button-label {
+    font-size: 19px;
+  }
+
+  .method-switch {
+    margin-top: 9px;
+  }
+
   .cast-readout {
     margin-top: 0;
   }
@@ -2555,9 +2803,9 @@ body.annotations-off .annotation-credit {
 
       <section class="cast-view" id="castView" aria-labelledby="castTitle">
         <div class="cast-intro">
-          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>三枚铜钱 · 六掷成卦<span class="rule" aria-hidden="true"></span></p>
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span id="modeEyebrow">三枚铜钱 · 六掷成卦</span><span class="rule" aria-hidden="true"></span></p>
           <h1 id="castTitle">静心，<br>默念所问</h1>
-          <p class="intro-copy">一爻一爻来。背为阳，字为阴；老阳老阴，是动爻。</p>
+          <p class="intro-copy" id="introCopy">一爻一爻来。背为阳，字为阴；老阳老阴，是动爻。</p>
         </div>
 
         <div class="altar">
@@ -2583,6 +2831,11 @@ body.annotations-off .annotation-credit {
             <div class="coin-shadow" aria-hidden="true"></div>
           </div>
 
+          <div class="yarrow-tray" id="yarrowTray" hidden>
+            <div class="yarrow-scene" id="yarrowScene" aria-hidden="true"></div>
+            <p class="yarrow-caption" id="yarrowCaption">四十九策</p>
+          </div>
+
           <p class="cast-readout" id="castReadout" aria-live="polite">
             <span class="readout-step">第 <b id="stepNum">一</b> 爻</span>
             <span class="readout-dot" aria-hidden="true"></span>
@@ -2593,10 +2846,16 @@ body.annotations-off .annotation-credit {
 
           <button class="cast-button" id="castBtn" type="button">
             <span class="cast-button-ring" aria-hidden="true"></span>
-            <span class="cast-button-label"><span>掷</span><span>钱</span></span>
+            <span class="cast-button-label"><span id="castActionA">掷</span><span id="castActionB">钱</span></span>
             <span class="cast-button-count" id="castCount">0 / 6</span>
           </button>
-          <p class="cast-hint">字面「乾隆通寶」，背面滿文「寶泉」；背为阳，字为阴。</p>
+          <div class="method-switch" id="methodSwitch" role="group" aria-label="起卦方式">
+            <span class="method-switch-label">起卦法</span>
+            <button class="method-choice is-active" type="button" data-method="coin" aria-pressed="true">铜钱</button>
+            <button class="method-choice" type="button" data-method="yarrow" aria-pressed="false">蓍草</button>
+          </div>
+
+          <p class="cast-hint" id="castHint">字面「乾隆通寶」，背面滿文「寶泉」；背为阳，字为阴。</p>
         </div>
       </section>
 
@@ -2661,18 +2920,23 @@ body.annotations-off .annotation-credit {
     <div class="dialog-head">
       <div>
         <p class="eyebrow">筮 法</p>
-        <h2 id="methodTitle">三枚铜钱，六掷成卦</h2>
+        <h2 id="methodTitle">铜钱与蓍草</h2>
       </div>
       <button class="icon-btn" id="closeMethod" type="button" aria-label="关闭">×</button>
     </div>
     <div class="dialog-body">
-      <p>静心，默念所问。三枚乾隆通宝掷一次，得一爻；自下而上，掷六次成一卦。字面为「乾隆通寶」，背面为满文「寶泉」。老阳、老阴为动爻，动爻翻转，另成一卦，就是变卦。</p>
+      <p>静心，默念所问。铜钱法三枚掷一次，得一爻；蓍草法分二、挂一、揲四、归奇，三变成一爻。都是自下而上六次成卦。</p>
+      <h3>铜钱法</h3>
       <div class="method-grid">
         <div><b>三背</b><span>老阳 · 九</span><em>动</em></div>
         <div><b>三字</b><span>老阴 · 六</span><em>动</em></div>
         <div><b>二背一字</b><span>少阴 · 八</span><em>静</em></div>
         <div><b>一背二字</b><span>少阳 · 七</span><em>静</em></div>
       </div>
+      <h3>蓍草法 · 大衍之数</h3>
+      <p>大衍之数五十，其用四十有九。每按一次「揲蓍」，应用自动完成三变：分二、挂一、揲四、归奇；三变得一爻，六爻十八变成卦。第一变挂扐五或九，第二、三变四或八；数变采用传统四象概率。</p>
+      <p class="dialog-note">蓍草法的四象概率与铜钱不同：老阳 3/16、少阴 7/16、少阳 5/16、老阴 1/16。算法依据《系辞上》「大衍之数」一节及朱熹《筮仪》所述分揲程序；数字模拟用传统概率，并为每一变生成合法的左右分策，便于显示。</p>
+
       <h3>变占</h3>
       <ol class="method-rules">
         <li><span>六爻皆静</span>占本卦卦辞</li>
@@ -2786,6 +3050,109 @@ body.annotations-off .annotation-credit {
       return buf[0] & 1
     }
     return Math.random() < 0.5 ? 0 : 1
+  }
+
+  /** Uniform integer in [0, maxExclusive). Uses rejection sampling; no modulo bias. */
+  function rawInt(maxExclusive) {
+    if (!Number.isInteger(maxExclusive) || maxExclusive <= 0) {
+      throw new Error('rawInt 需要正整数上界')
+    }
+    if (maxExclusive === 1) return 0
+    const c = typeof globalThis !== 'undefined' ? globalThis.crypto : null
+    if (c && typeof c.getRandomValues === 'function') {
+      const buf = new Uint32Array(1)
+      const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive
+      do {
+        c.getRandomValues(buf)
+      } while (buf[0] >= limit)
+      return buf[0] % maxExclusive
+    }
+    return Math.floor(Math.random() * maxExclusive)
+  }
+
+  function remainderByFour(n) {
+    if (n <= 0) return 0
+    return n % 4 || 4
+  }
+
+  /**
+   * 大衍筮法的一变。
+   *
+   * 传世四象概率为：老阳 3/16、少阴 7/16、少阳 5/16、老阴 1/16。
+   * 数字模拟采用这个传统概率模型：第一变挂扐取 5 或 9（3:1），
+   * 第二、三变取 4 或 8（1:1）；再从符合该挂扐数的分法中随机取一种，
+   * 所以界面上仍能显示每一次真实的左/右策数与余策。
+   */
+  function chooseRemoval(changeIndex, rngInt) {
+    if (changeIndex === 0) return rngInt(4) === 0 ? 9 : 5
+    return rngInt(2) === 0 ? 4 : 8
+  }
+
+  function splitForRemoval(total, removed, rngInt) {
+    const candidates = []
+    for (let left = 1; left < total; left += 1) {
+      const right = total - left
+      const leftRemainder = remainderByFour(left)
+      const rightRemainder = remainderByFour(right - 1)
+      if (1 + leftRemainder + rightRemainder === removed) candidates.push(left)
+    }
+    if (!candidates.length) throw new Error(`没有符合 ${removed} 策挂扐的分法`)
+    const left = candidates[rngInt(candidates.length)]
+    const right = total - left
+    return {
+      total,
+      left,
+      right,
+      hang: 1,
+      leftRemainder: remainderByFour(left),
+      rightRemainder: remainderByFour(right - 1),
+      removed,
+      remaining: total - removed,
+    }
+  }
+
+  function yarrowChange(total, changeIndex, rngInt) {
+    if (total < 4) throw new Error('蓍草余策不足')
+    const randomInt = typeof rngInt === 'function' ? rngInt : rawInt
+    const removed = chooseRemoval(changeIndex, randomInt)
+    return splitForRemoval(total, removed, randomInt)
+  }
+
+  /** 三变成一爻。剩余的策数除以四，得 6/7/8/9。 */
+  function castYarrowLine(rngInt) {
+    const randomInt = typeof rngInt === 'function' ? rngInt : rawInt
+    let total = 49
+    const changes = []
+    for (let i = 0; i < 3; i += 1) {
+      const change = yarrowChange(total, i, randomInt)
+      changes.push({ change: i + 1, ...change })
+      total = change.remaining
+    }
+    const value = total / 4
+    const kind = LINE_KIND[value]
+    if (!kind) throw new Error(`蓍草得数异常：${total}`)
+    return {
+      coins: [],
+      value,
+      kind: kind.name,
+      yin: kind.yin,
+      moving: kind.moving,
+      mark: kind.mark,
+      yarrow: {
+        changes,
+        remaining: total,
+      },
+    }
+  }
+
+
+  function castYarrowSix(rngInt) {
+    const randomInt = typeof rngInt === 'function' ? rngInt : rawInt
+    const lines = []
+    for (let i = 0; i < 6; i += 1) {
+      lines.push({ pos: i + 1, ...castYarrowLine(randomInt) })
+    }
+    return lines
   }
 
   function castLine(rng) {
@@ -2975,6 +3342,10 @@ body.annotations-off .annotation-credit {
       return readingFromLines(castSix(rng))
     }
 
+    function castYarrowReading(rngInt) {
+      return readingFromLines(castYarrowSix(rngInt))
+    }
+
     return {
       data,
       hexagrams: data.hexagrams,
@@ -2984,6 +3355,7 @@ body.annotations-off .annotation-credit {
       selectTexts,
       readingFromLines,
       castReading,
+      castYarrowReading,
     }
   }
 
@@ -2993,6 +3365,10 @@ body.annotations-off .annotation-credit {
     RULES,
     castLine,
     castSix,
+    castYarrowLine,
+    castYarrowSix,
+    yarrowChange,
+    rawInt,
     lineName,
     createEngine,
   }
@@ -3018,6 +3394,27 @@ body.annotations-off .annotation-credit {
   const VALUE_NUM = { 6: '六', 7: '七', 8: '八', 9: '九' }
   const POSITION = ['初', '二', '三', '四', '五', '上']
 
+  const MODE = {
+    coin: {
+      eyebrow: '三枚铜钱 · 六掷成卦',
+      intro: '一爻一爻来。背为阳，字为阴；老阳老阴，是动爻。',
+      hint: '字面「乾隆通寶」，背面滿文「寶泉」；背为阳，字为阴。',
+      action: ['掷', '钱'],
+      idle: '铜钱在案，静候一掷',
+      casting: '铜钱翻转中…',
+      name: '铜钱',
+    },
+    yarrow: {
+      eyebrow: '四十九策 · 十八变成卦',
+      intro: '一爻一爻来。分二、挂一、揲四、归奇；三变成爻。',
+      hint: '大衍之数五十，其用四十有九；三变成一爻，六爻成卦。',
+      action: ['揲', '蓍'],
+      idle: '四十九策在案，静候一揲',
+      casting: '分二挂一，揲四归奇…',
+      name: '蓍草',
+    },
+  }
+
   const app = $('#app')
   const main = $('#main')
   const castView = $('#castView')
@@ -3027,6 +3424,16 @@ body.annotations-off .annotation-credit {
   const stepNum = $('#stepNum')
   const castResult = $('#castResult')
   const coinTray = $('#coinTray')
+  const yarrowTray = $('#yarrowTray')
+  const yarrowScene = $('#yarrowScene')
+  const yarrowCaption = $('#yarrowCaption')
+  const modeEyebrow = $('#modeEyebrow')
+  const introCopy = $('#introCopy')
+  const castHint = $('#castHint')
+  const castActionA = $('#castActionA')
+  const castActionB = $('#castActionB')
+  const methodSwitch = $('#methodSwitch')
+  const methodChoices = $$('.method-choice')
   const hexPreview = $('#hexPreview')
   const readingName = $('#readingName')
   const readingRule = $('#readingRule')
@@ -3058,6 +3465,7 @@ body.annotations-off .annotation-credit {
     currentAppendix: null,
     query: '',
     annotationsOn: true,
+    method: 'coin',
   }
 
   let previewRows = {}
@@ -3101,6 +3509,15 @@ body.annotations-off .annotation-credit {
   }
 
   function describeLine(line) {
+    if (line.yarrow) {
+      return (
+        `三变 · ${line.yarrow.remaining} 策 · ` +
+        line.kind +
+        VALUE_NUM[line.value] +
+        ' · ' +
+        (line.moving ? '动爻' : '静爻')
+      )
+    }
     return (
       line.coins.join(' · ') +
       ' · ' +
@@ -3168,7 +3585,11 @@ body.annotations-off .annotation-credit {
     castBtn.classList.toggle('is-casting', busy)
     castBtn.classList.toggle('is-done', state.phase === 'done')
     const next = Math.min(state.lines.length + 1, 6)
-    castBtn.setAttribute('aria-label', state.phase === 'done' ? '六爻已成' : `掷第${CN_NUM[next]}爻`)
+    const verb = state.method === 'yarrow' ? '揲' : '掷'
+    castBtn.setAttribute('aria-label', state.phase === 'done' ? '六爻已成' : `${verb}第${CN_NUM[next]}爻`)
+    methodChoices.forEach((choice) => {
+      choice.disabled = busy
+    })
   }
 
   function initialCoins() {
@@ -3197,6 +3618,128 @@ body.annotations-off .annotation-credit {
     })
     coinTray.classList.add('is-idle')
     coinTray.classList.remove('is-casting')
+  }
+
+  function updateMethodUI() {
+    const mode = MODE[state.method]
+    if (modeEyebrow) modeEyebrow.textContent = mode.eyebrow
+    if (introCopy) introCopy.textContent = mode.intro
+    if (castHint) castHint.textContent = mode.hint
+    if (castActionA) castActionA.textContent = mode.action[0]
+    if (castActionB) castActionB.textContent = mode.action[1]
+    coinTray.hidden = state.method !== 'coin'
+    if (yarrowTray) yarrowTray.hidden = state.method !== 'yarrow'
+    methodChoices.forEach((choice) => {
+      const active = choice.dataset.method === state.method
+      choice.classList.toggle('is-active', active)
+      choice.setAttribute('aria-pressed', String(active))
+    })
+    castView.dataset.method = state.method
+    updateButton()
+  }
+
+  function setMethod(method) {
+    if (!MODE[method] || method === state.method || state.phase === 'casting') return
+    const hadLines = state.lines.length > 0
+    state.method = method
+    updateMethodUI()
+    resetCast()
+    if (hadLines) {
+      showToast(method === 'yarrow' ? '已切换为蓍草法，重新起卦' : '已切换为铜钱法，重新起卦')
+    }
+  }
+
+  function makeYarrowStalk(index, count, extraClass) {
+    const stalk = el('i', 'yarrow-stalk' + (extraClass ? ' ' + extraClass : ''))
+    const angle = (index - (count - 1) / 2) * 0.32
+    const height = 73 + ((index * 7 + count) % 13)
+    stalk.style.setProperty('--stalk-angle', `${angle.toFixed(2)}deg`)
+    stalk.style.setProperty('--stalk-height', `${height}px`)
+    stalk.setAttribute('aria-hidden', 'true')
+    return stalk
+  }
+
+  function makeYarrowGroup(count, extraClass) {
+    const group = el('div', 'yarrow-group' + (extraClass ? ' ' + extraClass : ''))
+    for (let i = 0; i < count; i += 1) group.append(makeYarrowStalk(i, count))
+    return group
+  }
+
+  function renderYarrowIdle() {
+    if (!yarrowScene) return
+    yarrowScene.replaceChildren(makeYarrowGroup(49))
+    yarrowCaption.textContent = '四十九策'
+  }
+
+  function renderYarrowSplit(change) {
+    if (!yarrowScene) return
+    yarrowScene.replaceChildren()
+    const leftGroup = makeYarrowGroup(change.left, 'is-left')
+    const rightGroup = makeYarrowGroup(Math.max(0, change.right - 1), 'is-right')
+    const hang = makeYarrowStalk(0, 1, 'is-hang')
+    hang.style.setProperty('--stalk-angle', '0deg')
+    hang.style.setProperty('--stalk-height', '85px')
+    yarrowScene.append(leftGroup, hang, rightGroup)
+    yarrowCaption.textContent = `${CN_NUM[change.change]}变 · 左 ${change.left} · 右 ${change.right} · 挂一`
+    return { leftGroup, rightGroup, hang }
+  }
+
+  function markYarrowRemainders(parts, change) {
+    if (!parts) return
+    const leftStalks = Array.from(parts.leftGroup.children)
+    const rightStalks = Array.from(parts.rightGroup.children)
+    if (change.leftRemainder > 0) {
+      leftStalks.slice(-change.leftRemainder).forEach((stalk) => stalk.classList.add('is-remainder'))
+    }
+    if (change.rightRemainder > 0) {
+      rightStalks.slice(-change.rightRemainder).forEach((stalk) => stalk.classList.add('is-remainder'))
+    }
+    parts.hang.classList.add('is-remainder')
+  }
+
+  function renderYarrowRemaining(count) {
+    if (!yarrowScene) return
+    yarrowScene.replaceChildren(makeYarrowGroup(count))
+    yarrowCaption.textContent = `三变 · ${count} 策`
+  }
+
+  async function animateYarrowLine(line, pos) {
+    for (const change of line.yarrow.changes) {
+      const parts = renderYarrowSplit(change)
+      setReadout(pos, `${CN_NUM[change.change]}变 · 分二挂一，揲四归奇…`)
+      await wait(reducedMotion() ? 80 : 360)
+      markYarrowRemainders(parts, change)
+      yarrowCaption.textContent = `${CN_NUM[change.change]}变 · 左 ${change.left} · 右 ${change.right} · 去 ${change.removed} · 余 ${change.remaining}`
+      setReadout(pos, `${CN_NUM[change.change]}变 · 去 ${change.removed} 策，余 ${change.remaining} 策`)
+      await wait(reducedMotion() ? 100 : 240)
+    }
+    renderYarrowRemaining(line.yarrow.remaining)
+  }
+
+  async function handleYarrowCast() {
+    if (state.phase !== 'idle') return
+    const pos = state.lines.length + 1
+    const line = engineAPI.castYarrowLine()
+    state.phase = 'casting'
+    updateButton()
+    setReadout(pos, MODE.yarrow.casting)
+    await animateYarrowLine(line, pos)
+
+    state.lines.push({ ...line, pos })
+    paintPreview()
+    setReadout(pos, describeLine(line), line.moving ? 'is-moving' : '')
+    state.phase = 'idle'
+    if (state.lines.length === 6) {
+      state.phase = 'done'
+      updateButton()
+      castResult.textContent = '六爻已成，正在成卦…'
+      castResult.classList.remove('is-moving')
+      castResult.classList.add('is-done')
+      await wait(reducedMotion() ? 190 : 620)
+      finishReading()
+    } else {
+      updateButton()
+    }
   }
 
   /* -------------------------------------------------------------- casting */
@@ -3340,6 +3883,7 @@ body.annotations-off .annotation-credit {
   }
 
   async function handleCast() {
+    if (state.method === 'yarrow') return handleYarrowCast()
     if (state.phase !== 'idle') return
 
     const pos = state.lines.length + 1
@@ -3394,6 +3938,7 @@ body.annotations-off .annotation-credit {
 
     const movingNames = reading.lines.filter((line) => line.moving).map((line) => line.name)
     readingRule.textContent =
+      `${MODE[state.method].name} · ` +
       reading.ruling.name +
       ' · ' +
       reading.ruling.short +
@@ -3585,9 +4130,15 @@ body.annotations-off .annotation-credit {
     ruling.replaceChildren()
     copyBtn.disabled = false
     copyBtn.textContent = '复制结果'
-    setReadout(1, '铜钱在案，静候一掷')
-    initialCoins()
+    if (state.method === 'yarrow') {
+      renderYarrowIdle()
+      setReadout(1, MODE.yarrow.idle)
+    } else {
+      initialCoins()
+      setReadout(1, MODE.coin.idle)
+    }
     paintPreview()
+    updateMethodUI()
     updateButton()
     main.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
     window.setTimeout(() => castBtn.focus({ preventScroll: true }), 320)
@@ -4193,7 +4744,7 @@ body.annotations-off .annotation-credit {
   function buildCopyText(reading) {
     const parts = []
     parts.push(
-      `六爻 · ${reading.ben.fullName}` +
+      `六爻 · ${MODE[state.method].name} · ${reading.ben.fullName}` +
         (reading.changed ? ` 之 ${reading.bian.fullName}` : '（六爻皆静）'),
     )
     parts.push(`${reading.ruling.name} · ${reading.ruling.short}`)
@@ -4270,6 +4821,10 @@ body.annotations-off .annotation-credit {
 
   castBtn.addEventListener('click', handleCast)
   restartBtn.addEventListener('click', resetCast)
+  methodSwitch.addEventListener('click', (event) => {
+    const choice = event.target.closest('.method-choice')
+    if (choice) setMethod(choice.dataset.method)
+  })
   copyBtn.addEventListener('click', copyReading)
   methodBtn.addEventListener('click', () => {
     if (typeof methodDialog.showModal === 'function') methodDialog.showModal()
@@ -4380,14 +4935,16 @@ body.annotations-off .annotation-credit {
 
   scrim.hidden = false
   initialCoins()
+  renderYarrowIdle()
   buildPreview()
   renderToc()
+  updateMethodUI()
   if (annotationToggle) {
     const hasAnnotations = data.annotations && Object.keys(data.annotations).length > 0
     annotationToggle.hidden = !hasAnnotations
     setAnnotations(true)
   }
-  setReadout(1, '铜钱在案，静候一掷')
+  setReadout(1, MODE.coin.idle)
   updateButton()
   updateLibraryButton()
   refreshDocumentView()

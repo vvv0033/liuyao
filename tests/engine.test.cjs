@@ -7,6 +7,8 @@ const {
   RULES,
   castLine,
   castSix,
+  castYarrowLine,
+  castYarrowSix,
   lineName,
   createEngine,
 } = require('../assets/engine.js')
@@ -155,6 +157,62 @@ test('成卦：乾、坤、屯、未济与变卦翻转', () => {
   assert.equal(derived.bian.name, '姤')
   assert.deepEqual(derived.moving, [1])
   assert.equal(derived.lines[0].name, '初九')
+})
+
+test('蓍草：三变结构合法，最终得到 6/7/8/9', () => {
+  let seed = 123456789
+  const rnd = (max) => {
+    seed = (1664525 * seed + 1013904223) >>> 0
+    return Math.floor((seed / 0x100000000) * max)
+  }
+  for (let i = 0; i < 2000; i += 1) {
+    const line = castYarrowLine(rnd)
+    assert.equal(line.yarrow.changes.length, 3)
+    line.yarrow.changes.forEach((change, index) => {
+      assert.ok(change.left >= 1 && change.right >= 1)
+      assert.equal(change.left + change.right, change.total)
+      assert.equal(change.remaining, change.total - change.removed)
+      if (index === 0) assert.ok([5, 9].includes(change.removed))
+      else assert.ok([4, 8].includes(change.removed))
+    })
+    assert.equal(line.yarrow.changes[2].remaining, line.yarrow.remaining)
+    assert.ok([6, 7, 8, 9].includes(line.value))
+    assert.equal(line.yarrow.remaining, line.value * 4)
+    assert.equal(line.coins.length, 0)
+  }
+})
+
+test('蓍草：六爻成卦，取辞规则与铜钱共用', () => {
+  let seed = 987654321
+  const rnd = (max) => {
+    seed = (1664525 * seed + 1013904223) >>> 0
+    return Math.floor((seed / 0x100000000) * max)
+  }
+  const lines = castYarrowSix(rnd)
+  assert.equal(lines.length, 6)
+  assert.deepEqual(lines.map((line) => line.pos), [1, 2, 3, 4, 5, 6])
+  const derived = engine.derive(lines)
+  const ruling = engine.selectTexts(derived.ben, derived.bian, derived.moving)
+  assert.ok(ruling.name)
+  assert.ok(ruling.selections.length > 0)
+})
+
+test('蓍草：传统四象概率为 1/16、5/16、7/16、3/16', () => {
+  let seed = 246813579
+  const rnd = (max) => {
+    seed = (1664525 * seed + 1013904223) >>> 0
+    return Math.floor((seed / 0x100000000) * max)
+  }
+  const counts = { 6: 0, 7: 0, 8: 0, 9: 0 }
+  const N = 120000
+  for (let i = 0; i < N; i += 1) counts[castYarrowLine(rnd).value] += 1
+  const expected = { 6: 1 / 16, 7: 5 / 16, 8: 7 / 16, 9: 3 / 16 }
+  for (const value of [6, 7, 8, 9]) {
+    assert.ok(
+      Math.abs(counts[value] / N - expected[value]) < 0.012,
+      `${value}: ${counts[value] / N}`,
+    )
+  }
 })
 
 test('爻名：六十四卦的六爻名与经传数据逐条一致', () => {
