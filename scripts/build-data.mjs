@@ -11,24 +11,24 @@ import { dirname, join } from 'node:path'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = JSON.parse(readFileSync(join(root, 'sources/hexagrams.json'), 'utf8'))
 const appendixSource = JSON.parse(readFileSync(join(root, 'sources/appendices.json'), 'utf8'))
-const annotationSource = JSON.parse(readFileSync(join(root, 'sources/annotations.json'), 'utf8'))
+const benyiSource = JSON.parse(readFileSync(join(root, 'sources/benyi-full.json'), 'utf8'))
 
 const clean = {
   meta: {
     ...source.meta,
     edition: '王弼本（通行本）经传白文，参校《御纂周易折中》武英殿刊本',
-    scope: '六十四卦卦辞、彖传、大象、六爻爻辞、小象、用九用六、乾坤文言；附十翼中系辞、说卦、序卦、杂卦白文',
+    scope: '六十四卦卦辞、彖传、大象、六爻爻辞、小象、用九用六、乾坤文言；附十翼中系辞、说卦、序卦、杂卦白文；朱熹《周易本义》古注',
     copyright:
-      '《周易》经传原文属公有领域。本应用只收白文，不收中华书局等现代整理本的标点、注释、译文。编次与分篇参照通行本。',
+      '《周易》经传原文属公有领域；朱熹《周易本义》为宋代作品，亦属公有领域。本应用不收中华书局等现代整理本的标点、注释、译文。',
     compilerNote:
-      '底本：Classical-Chinese-Text-Dataset（wangxb96）yijing_V2.1.json；爻辞参校《御纂周易折中》武英殿刊本（1715）转录；彖、象、文言与 open-iching 互校。十翼附录据维基文库《易传》转录，参校通行本。',
+      '经传底本：Classical-Chinese-Text-Dataset（wangxb96）yijing_V2.1.json；爻辞参校《御纂周易折中》武英殿刊本（1715）；十翼附录据维基文库《易传》转录。古注底本：朱熹《周易本义》，转录参考殆知阁；第二十二至三十卦据《原本周易本义》四库本补。',
   },
   trigrams: source.trigrams,
   hexagrams: source.hexagrams,
   appendices: appendixSource.appendices,
   appendixMeta: appendixSource.meta,
-  annotations: annotationSource.hexagrams,
-  annotationMeta: annotationSource.meta,
+  benyi: benyiSource.hexagrams,
+  benyiMeta: benyiSource.meta,
 }
 
 const json = JSON.stringify(clean)
@@ -42,5 +42,5 @@ writeFileSync(join(root, 'data/zhouyi.js'), output)
 console.log(
   `data/zhouyi.js  ${Buffer.byteLength(output)} bytes  ${clean.hexagrams.length} 卦  ` +
     `${clean.appendices.reduce((sum, item) => sum + item.chapters.length, 0)} 章附录  ` +
-    `${Object.keys(clean.annotations).length} 卦今译`,
+    `${Object.keys(clean.benyi).length} 卦古注`,
 )

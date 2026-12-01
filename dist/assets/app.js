@@ -66,7 +66,6 @@
   const openLibraryBtn = $('#openLibrary')
   const openLibraryResult = $('#openLibraryResult')
   const closeLibraryBtn = $('#closeLibrary')
-  const annotationToggle = $('#annotationToggle')
   const library = $('#library')
   const libraryBody = $('#libraryBody')
   const libraryQuery = $('#libraryQuery')
@@ -86,7 +85,6 @@
     currentGua: null,
     currentAppendix: null,
     query: '',
-    annotationsOn: true,
     method: 'coin',
   }
 
@@ -872,10 +870,8 @@
 
     const note = el('div', 'source-note')
     note.append(el('p', null, '六十四卦经传白文，编次依王弼通行本；十翼附录据维基文库转录。'))
-    note.append(el('p', null, '今译·简注为本应用自撰，体例参考中华书局，不是中华书局译注。'))
-    note.append(
-      el('p', null, '中华书局等现代整理本的标点、注释、译文，不在本应用收录范围。'),
-    )
+    note.append(el('p', null, '古注为朱熹《周易本义》，宋代公版。AI 辅助今译已封存，不在界面展示。'))
+    note.append(el('p', null, '中华书局等现代整理本的标点、注释、译文，不在本应用收录范围。'))
     const details = document.createElement('details')
     const summary = document.createElement('summary')
     summary.textContent = '底本与校勘'
@@ -887,35 +883,37 @@
     wikisource.target = '_blank'
     wikisource.rel = 'noopener noreferrer'
     sourceLine.append(wikisource)
-    sourceLine.append('转录，参校通行本。')
+    sourceLine.append('转录，参校通行本。古注据朱熹《周易本义》，转录参考殆知阁；第二十二至三十卦据《原本周易本义》四库本补。')
     details.append(sourceLine)
-    const licenseLine = el('p', null, '经文属公有领域；本应用只取白文，不取任何现代整理本的白话、注释或版式。维基文库转录页按 CC BY-SA 4.0 提供。')
+    const licenseLine = el('p', null, '经文与朱熹《周易本义》均属公有领域；本应用不取任何现代整理本的白话、注释或版式。维基文库转录页按 CC BY-SA 4.0 提供。')
     details.append(licenseLine)
     note.append(details)
     toc.append(note)
   }
 
-  function annotationBlock(translation, note) {
-    if (!translation && !note) return null
-    const box = el('div', 'annotation')
-    if (translation) {
-      const p = el('p', 'annotation-trans')
-      p.append(el('span', 'annotation-label', '今译'))
-      p.append(document.createTextNode(translation))
-      box.append(p)
+  function benyiPanel(item) {
+    const details = document.createElement('details')
+    details.className = 'benyi-panel'
+    const summary = document.createElement('summary')
+    summary.append(document.createTextNode('朱熹《周易本义》'))
+    summary.append(el('span', 'benyi-source', item.source.includes('四库本') ? '四库本补' : '经注合编'))
+    details.append(summary)
+    const body = el('div', 'benyi-text')
+    if (item.source.includes('四库本')) {
+      body.append(
+        el(
+          'p',
+          'benyi-note',
+          '此卦底本缺，据《原本周易本义》四库本补；原书无句读，文字从底本，供对照，不作定本。',
+        ),
+      )
     }
-    if (note) {
-      const p = el('p', 'annotation-note')
-      p.append(el('span', 'annotation-label', '简注'))
-      p.append(document.createTextNode(note))
-      box.append(p)
-    }
-    return box
-  }
-
-  function appendAnnotation(parent, translation, note) {
-    const block = annotationBlock(translation, note)
-    if (block) parent.append(block)
+    item.text
+      .split(/\n{2,}/)
+      .filter(Boolean)
+      .forEach((text) => body.append(el('p', null, text)))
+    details.append(body)
+    return details
   }
 
   function readerSection(hex, key, label, meta) {
@@ -931,7 +929,7 @@
   function renderReader(number) {
     const hex = engine.byNumber.get(number)
     if (!hex) return
-    const ann = data.annotations && data.annotations[number]
+    const benyi = data.benyi && data.benyi[number]
     reader.replaceChildren()
 
     const top = el('div', 'reader-top')
@@ -971,12 +969,12 @@
         `上卦 ${hex.upper.name}（${hex.upper.nature}） · 下卦 ${hex.lower.name}（${hex.lower.nature}）`,
       ),
     )
-    if (ann) {
+    if (benyi) {
       title.append(
         el(
           'p',
           'annotation-credit',
-          '今译·简注：本应用自撰，覆盖卦辞、大象、爻辞、用九用六；体例参考中华书局，非中华书局译注，仅供参考。',
+          '古注：朱熹《周易本义》，宋代公版；不以现代译注替代。',
         ),
       )
     }
@@ -1000,10 +998,10 @@
       subnav.append(link)
     })
     reader.append(subnav)
+    if (benyi) reader.append(benyiPanel(benyi))
 
     const guaSection = readerSection(hex, 'gua', '卦辞', '经文')
     guaSection.append(el('p', 'classic', hex.guaCi))
-    if (ann) appendAnnotation(guaSection, ann.gua, ann.note)
     reader.append(guaSection)
 
     const tuanSection = readerSection(hex, 'tuan', '彖传', '传')
@@ -1012,7 +1010,6 @@
 
     const xiangSection = readerSection(hex, 'xiang', '大象', '传')
     xiangSection.append(el('p', 'classic', hex.daXiang))
-    if (ann) appendAnnotation(xiangSection, ann.xiang)
     reader.append(xiangSection)
 
     const linesSection = readerSection(hex, 'lines', '六爻', '自下而上')
@@ -1033,9 +1030,6 @@
       lineBox.append(lineHead)
       lineBox.append(el('p', 'classic', line.text))
       lineBox.append(el('p', 'xiang', '象曰：' + line.xiang))
-      if (ann && ann.lines && ann.lines[index]) {
-        appendAnnotation(lineBox, ann.lines[index], ann.lineNotes && ann.lineNotes[index])
-      }
       linesSection.append(lineBox)
     })
     reader.append(linesSection)
@@ -1044,7 +1038,6 @@
       const special = readerSection(hex, 'special', hex.special.name, '用辞')
       special.append(el('p', 'classic', hex.special.text))
       special.append(el('p', 'xiang', '象曰：' + hex.special.xiang))
-      if (ann) appendAnnotation(special, ann.special, ann.specialNote)
       reader.append(special)
     }
 
@@ -1458,9 +1451,6 @@
   })
   openLibraryBtn.addEventListener('click', toggleLibrary)
   closeLibraryBtn.addEventListener('click', closeLibrary)
-  if (annotationToggle) {
-    annotationToggle.addEventListener('click', () => setAnnotations(!state.annotationsOn))
-  }
   openLibraryResult.addEventListener('click', () => {
     if (state.reading) openGua(state.reading.ben.number, 'gua')
     else openLibrary()
@@ -1547,12 +1537,6 @@
     updateLibraryButton()
   })
 
-  function setAnnotations(on) {
-    state.annotationsOn = on
-    document.body.classList.toggle('annotations-off', !on)
-    if (annotationToggle) annotationToggle.setAttribute('aria-pressed', String(on))
-  }
-
   /* ------------------------------------------------------------------ init */
 
   scrim.hidden = false
@@ -1561,11 +1545,6 @@
   buildPreview()
   renderToc()
   updateMethodUI()
-  if (annotationToggle) {
-    const hasAnnotations = data.annotations && Object.keys(data.annotations).length > 0
-    annotationToggle.hidden = !hasAnnotations
-    setAnnotations(true)
-  }
   setReadout(1, MODE.coin.idle)
   updateButton()
   updateLibraryButton()

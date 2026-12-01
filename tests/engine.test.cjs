@@ -59,18 +59,17 @@ test('十翼附录：五篇、三十五章，文本完整', () => {
   assert.ok(xugua.chapters[1].text.includes('礼义有所错'))
 })
 
-test('今译简注：六十四卦齐全，每卦六爻都有今译', () => {
-  assert.equal(Object.keys(data.annotations).length, 64)
+test('古注：六十四卦齐全，朱熹《本义》文本非空', () => {
+  assert.equal(Object.keys(data.benyi).length, 64)
   for (let n = 1; n <= 64; n += 1) {
-    const ann = data.annotations[n]
-    assert.ok(ann, `缺少第 ${n} 卦今译`)
-    assert.ok(ann.gua && ann.note && ann.xiang)
-    assert.equal(ann.lines.length, 6)
-    ann.lines.forEach((line) => assert.ok(line && line.length > 0))
+    const item = data.benyi[n]
+    assert.ok(item, `缺少第 ${n} 卦古注`)
+    assert.ok(item.text && item.text.length > 100, `第 ${n} 卦古注过短`)
+    assert.ok(item.source.includes('朱熹'))
   }
-  assert.ok(data.annotations[1].special)
-  assert.ok(data.annotations[2].special)
-  assert.equal(data.annotations[1].lines[0], '龙潜伏在水下，暂时不宜施展作为。')
+  assert.ok(data.benyi[1].text.includes('乾'))
+  assert.ok(data.benyi[2].text.includes('坤'))
+  assert.ok(data.benyi[22].source.includes('四库本'))
 })
 
 test('经传数据：卦名、卦辞、彖、象与六爻没有缺项', () => {
