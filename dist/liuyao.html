@@ -1075,6 +1075,16 @@ button:disabled {
   margin-top: 38px;
 }
 
+.hex-pair.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hex-pair.is-single .hex-card {
+  justify-self: center;
+  width: 100%;
+  max-width: 560px;
+}
+
 .hex-card {
   position: relative;
   overflow: hidden;
@@ -1378,6 +1388,208 @@ button:disabled {
   line-height: 1;
 }
 
+.reading-guide {
+  margin: 30px 0 0;
+  padding: 18px 20px 15px;
+  border: 1px solid rgba(200, 166, 106, 0.22);
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  background: rgba(200, 166, 106, 0.035);
+}
+
+.guide-head .eyebrow {
+  justify-content: flex-start;
+  gap: 0;
+  font-size: 8px;
+}
+
+.guide-head h3 {
+  margin: 7px 0 5px;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.guide-lead {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.guide-list {
+  display: grid;
+  gap: 7px;
+  margin: 13px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(217, 197, 163, 0.1);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.guide-order {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(192, 90, 67, 0.5);
+  border-radius: 50%;
+  color: var(--cinnabar);
+  font-family: var(--sans);
+  font-size: 9px;
+}
+
+.guide-source {
+  color: var(--faint);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.guide-label {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.guide-kind {
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 11px;
+}
+
+.guide-role {
+  padding: 1px 5px;
+  border: 1px solid rgba(192, 90, 67, 0.45);
+  color: var(--cinnabar);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.guide-role.is-secondary {
+  border-color: var(--line-strong);
+  color: var(--faint);
+}
+
+.guide-item .inline-jump {
+  margin-left: auto;
+}
+
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.guide-note {
+  margin: 10px 0 0;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.hex-pick-tag {
+  padding: 2px 6px;
+  border: 1px solid rgba(192, 90, 67, 0.42);
+  color: var(--cinnabar);
+  font-family: var(--sans);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.hex-pick-tag + .hex-number {
+  margin-left: auto;
+}
+
+.hex-picks {
+  margin: 12px 0 0;
+  color: var(--cinnabar);
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.text-row.is-picked {
+  padding: 9px 12px;
+  margin: 0 -12px;
+  border-left: 2px solid var(--cinnabar);
+  background: rgba(192, 90, 67, 0.055);
+}
+
+.ruling-order {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(200, 166, 106, 0.36);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 9px;
+}
+
+.reading-help {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.reading-help h3 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.reading-help > p {
+  max-width: 46em;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.95;
+}
+
+.reading-help-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 12px;
+}
+
+.reading-help-actions a.ghost-btn {
+  text-decoration: none;
+}
+
+.reading-help-note {
+  margin: 0;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
 .ruling-list {
   display: grid;
   gap: 13px;
@@ -1418,6 +1630,13 @@ button:disabled {
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.08em;
+}
+
+.ruling-kind {
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.04em;
 }
 
 .role-tag {
@@ -2235,6 +2454,100 @@ body.annotations-off .annotation-credit {
   text-align: justify;
 }
 
+.help-steps {
+  margin: 0 0 22px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 2;
+}
+
+.help-steps li {
+  margin: 0 0 8px;
+  padding-left: 3px;
+}
+
+.help-steps b {
+  color: var(--paper);
+  font-weight: 400;
+}
+
+.help-rules {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.help-rules li {
+  display: flex;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(217, 197, 163, 0.08);
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.help-rules span {
+  flex: 0 0 74px;
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.ask-dialog {
+  width: min(660px, calc(100vw - 32px));
+}
+
+.ask-label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+#askQuestion,
+#askPrompt {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  resize: vertical;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  outline: 0;
+  background: rgba(0, 0, 0, 0.24);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#askQuestion:focus,
+#askPrompt:focus {
+  border-color: rgba(200, 166, 106, 0.55);
+}
+
+#askPrompt {
+  min-height: 220px;
+  color: var(--paper-dim);
+}
+
+.ask-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 12px;
+}
+
 .method-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2632,7 +2945,17 @@ body.annotations-off .annotation-credit {
     margin-top: 28px;
   }
 
-  .hex-card {
+  .hex-pair.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hex-pair.is-single .hex-card {
+  justify-self: center;
+  width: 100%;
+  max-width: 560px;
+}
+
+.hex-card {
     padding: 20px 19px 18px;
   }
 
@@ -2681,6 +3004,27 @@ body.annotations-off .annotation-credit {
     font-size: 24px;
   }
 
+  .reading-guide {
+    padding: 15px 14px 13px;
+    margin-top: 24px;
+  }
+
+  .guide-head h3 {
+    font-size: 17px;
+  }
+
+  .guide-item {
+    gap: 6px;
+  }
+
+  .guide-note {
+    font-size: 8px;
+  }
+
+  .reading-help {
+    padding: 16px 14px;
+  }
+
   .ruling-card {
     padding: 17px 17px 16px;
   }
@@ -2702,7 +3046,7 @@ body.annotations-off .annotation-credit {
     padding-top: calc(21px + var(--safe-top));
   }
 
-  .method-grid {
+.method-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2879,6 +3223,7 @@ body.annotations-off .annotation-credit {
           </span>
         </div>
         <div class="top-actions">
+          <button class="text-btn" id="helpBtn" type="button">帮助</button>
           <button class="text-btn" id="methodBtn" type="button">筮法</button>
           <button class="text-btn" id="openLibrary" type="button" aria-controls="library" aria-expanded="false">
             <span class="library-btn-full">周易原文</span>
@@ -2959,8 +3304,18 @@ body.annotations-off .annotation-credit {
           </div>
         </header>
 
+        <section class="reading-guide" id="readingGuide" aria-label="这次先看哪里"></section>
         <div class="hex-pair" id="hexPair"></div>
         <section class="ruling" id="ruling" aria-labelledby="rulingTitle"></section>
+        <section class="reading-help" id="readingHelp" aria-label="看不懂时怎么办">
+          <h3>还是看不懂？</h3>
+          <p>古注是宋代原文，不是白话翻译。可以把这一卦交给 DeepSeek 或豆包，让它用现代白话解释；本应用只在本机整理要发送的内容，不会上传你的问题。</p>
+          <div class="reading-help-actions">
+            <button class="ghost-btn" type="button" data-reading-action="ask">问 AI 帮读</button>
+            <a class="ghost-btn" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a>
+          </div>
+          <p class="reading-help-note">AI 可能说错；请以原文和朱熹古注为准。中华书局版需自行购买或查阅，本应用没有内置其译注。</p>
+        </section>
 
         <footer class="reading-foot">
           <p>取辞依朱熹《易学启蒙 · 考变占》。动爻由老阳老阴变化，静爻不变。</p>
@@ -3033,6 +3388,60 @@ body.annotations-off .annotation-credit {
         <li><span>六爻皆动</span>乾用九、坤用六，余卦占变卦卦辞</li>
       </ol>
       <p class="dialog-note">取辞依朱熹《易学启蒙 · 考变占》。经传原文与朱熹《本义》古注均属公有领域；中华书局等现代整理本的标点、注释、译文不在本应用中。</p>
+    </div>
+  </dialog>
+
+  <dialog class="method-dialog help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">帮 助</p>
+        <h2 id="helpTitle">怎么算一卦，怎么看结果</h2>
+      </div>
+      <button class="icon-btn" id="closeHelp" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <h3>三步</h3>
+      <ol class="help-steps">
+        <li><b>想清楚问题。</b>一次只问一件事，静心默念。占筮是参考，不是专业建议。</li>
+        <li><b>起卦。</b>首页下方选铜钱或蓍草，按六次，从下往上成一卦。铜钱一次一爻，蓍草一次自动完成三变、得一爻。</li>
+        <li><b>看结果。</b>先看结果页顶部的「这次先看哪里」，再看「变占」里列出的卦辞/爻辞；其余文字是供对照的，不用全部读。</li>
+      </ol>
+      <h3>结果页怎么看</h3>
+      <ul class="help-rules">
+        <li><span>六爻皆静</span>只看本卦卦辞</li>
+        <li><span>一爻动</span>只看本卦动爻爻辞</li>
+        <li><span>二爻动</span>本卦两动爻都看，以上爻为主</li>
+        <li><span>三爻动</span>本卦、变卦卦辞都看，以本卦为主</li>
+        <li><span>四爻动</span>看变卦里两个没动的爻，以下爻为主</li>
+        <li><span>五爻动</span>看变卦唯一没动的爻</li>
+        <li><span>六爻皆动</span>乾用九、坤用六，其余看变卦卦辞</li>
+      </ul>
+      <h3>看不懂怎么办</h3>
+      <p>右侧原文的古注是朱熹《周易本义》，不是白话翻译。结果页点「问 AI 帮读」，可以输入你的问题，复制一段整理好的说明，再打开 DeepSeek 或豆包请它解释。AI 可能说错，请以原文和古注为准。</p>
+      <p class="dialog-note">本应用不保存你的问题，也不会自动发送到任何服务。中华书局现代译注需自行购买或查阅；这里只提供官方图书页链接，不内置其译注。 <a href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a></p>
+    </div>
+  </dialog>
+
+  <dialog class="method-dialog ask-dialog" id="askDialog" aria-labelledby="askTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">问 AI 帮读</p>
+        <h2 id="askTitle">把这一卦问清楚</h2>
+      </div>
+      <button class="icon-btn" id="closeAsk" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <p>先写下你想问的事；下面的提示词会自动更新。点按钮会复制提示词并打开第三方免费模型，你粘贴到对话框里发送即可。本应用不会上传你的内容。</p>
+      <label class="ask-label" for="askQuestion">你想问什么？</label>
+      <textarea id="askQuestion" rows="2" placeholder="例如：我最近该不该换工作？"></textarea>
+      <label class="ask-label" for="askPrompt">发给 AI 的内容（可修改）</label>
+      <textarea id="askPrompt" rows="12"></textarea>
+      <div class="ask-actions">
+        <button class="ghost-btn" id="askDeepseek" type="button">复制并打开 DeepSeek ↗</button>
+        <button class="ghost-btn" id="askDoubao" type="button">复制并打开豆包 ↗</button>
+        <button class="ghost-btn" id="askCopy" type="button">仅复制</button>
+      </div>
+      <p class="dialog-note">DeepSeek 和豆包是第三方服务，可能需要注册或登录；它们如何处理内容以其自身规则为准。AI 生成内容可能有误，请以原文和古注为准。</p>
     </div>
   </dialog>
 
@@ -3526,6 +3935,17 @@ body.annotations-off .annotation-credit {
   const ruling = $('#ruling')
   const restartBtn = $('#restartBtn')
   const copyBtn = $('#copyBtn')
+  const readingGuide = $('#readingGuide')
+  const helpBtn = $('#helpBtn')
+  const helpDialog = $('#helpDialog')
+  const closeHelp = $('#closeHelp')
+  const askDialog = $('#askDialog')
+  const closeAsk = $('#closeAsk')
+  const askQuestion = $('#askQuestion')
+  const askPrompt = $('#askPrompt')
+  const askDeepseek = $('#askDeepseek')
+  const askDoubao = $('#askDoubao')
+  const askCopy = $('#askCopy')
   const openLibraryBtn = $('#openLibrary')
   const openLibraryResult = $('#openLibraryResult')
   const closeLibraryBtn = $('#closeLibrary')
@@ -4027,6 +4447,7 @@ body.annotations-off .annotation-credit {
       reading.ruling.short +
       (movingNames.length ? ' · 动爻 ' + movingNames.join('、') : '')
 
+    renderGuide(reading)
     renderHexPair(reading)
     renderRuling(reading)
     copyBtn.disabled = false
@@ -4051,8 +4472,8 @@ body.annotations-off .annotation-credit {
     return wrap
   }
 
-  function addTextRow(parent, label, text, guaNumber, target) {
-    const row = el('div', 'text-row')
+  function addTextRow(parent, label, text, guaNumber, target, picked) {
+    const row = el('div', 'text-row' + (picked ? ' is-picked' : ''))
     const dt = el('dt', null, label)
     const dd = el('dd')
     dd.append(document.createTextNode(text))
@@ -4067,11 +4488,15 @@ body.annotations-off .annotation-credit {
   }
 
   function makeHexCard(hex, role, reading) {
+    const picks = reading.ruling.selections.filter(
+      (selection) => selection.guaNumber === hex.number && selection.source === role,
+    )
     const card = el('article', 'hex-card' + (role === 'bian' ? ' is-bian' : ''))
     card.dataset.glyph = hex.symbol
 
     const head = el('div', 'hex-card-head')
     head.append(el('span', 'hex-tag', role === 'ben' ? '本卦' : '变卦'))
+    if (picks.length) head.append(el('span', 'hex-pick-tag', '本次取辞'))
     head.append(el('span', 'hex-number', `第 ${pad2(hex.number)} 卦`))
     card.append(head)
 
@@ -4101,14 +4526,27 @@ body.annotations-off .annotation-credit {
     card.append(drawCardLines(hex, marks))
 
     const textBox = el('dl', 'hex-text')
-    addTextRow(textBox, '卦辞', hex.guaCi, hex.number, 'gua')
+    const guaPicked = picks.some((selection) => selectionTarget(selection) === 'gua')
+    addTextRow(textBox, '卦辞', hex.guaCi, hex.number, 'gua', guaPicked)
     addTextRow(textBox, '彖曰', hex.tuan, hex.number, 'tuan')
     addTextRow(textBox, '象曰', hex.daXiang, hex.number, 'xiang')
     card.append(textBox)
 
+    if (picks.length) {
+      const pickText = picks
+        .map((selection) => {
+          const label = selectionLabel(selection)
+          const kind = label === selection.kind ? '' : ' ' + selection.kind
+          return `${label}${kind}${selection.primary ? '（主读）' : '（参读）'}`
+        })
+        .join('、')
+      card.append(el('p', 'hex-picks', '本次看：' + pickText))
+    }
+
     const foot = el('div', 'card-foot')
     let note
-    if (!reading.changed) note = '六爻皆静，变卦同本卦'
+    if (!picks.length) note = '本次不取辞，供对照'
+    else if (!reading.changed) note = '六爻皆静'
     else if (role === 'bian') note = '由本卦动爻变来'
     else note = `${reading.moving.length} 爻动`
     foot.append(el('span', 'static-note', note))
@@ -4123,17 +4561,83 @@ body.annotations-off .annotation-credit {
     return card
   }
 
-  function renderHexPair(reading) {
-    hexPair.replaceChildren(
-      makeHexCard(reading.ben, 'ben', reading),
-      makeHexCard(reading.bian, 'bian', reading),
+  function guideLead(reading) {
+    const n = reading.moving.length
+    if (n === 0) return '六爻皆静：只看本卦卦辞，变卦不用看。'
+    if (n === 1) return '一个动爻：只看本卦这一个动爻，变卦只作对照。'
+    if (n === 2) return '两个动爻：本卦两个动爻都看，以上爻为主；变卦不取辞。'
+    if (n === 3) return '三个动爻：本卦和变卦的卦辞都看，以本卦为主。'
+    if (n === 4) return '四个动爻：看变卦里两个没动的爻，以下爻为主。'
+    if (n === 5) return '五个动爻：看变卦唯一没动的爻。'
+    return '六爻全动：乾看用九、坤看用六，其余看变卦卦辞。'
+  }
+
+  function renderGuide(reading) {
+    if (!readingGuide) return
+    readingGuide.replaceChildren()
+    const head = el('div', 'guide-head')
+    head.append(el('p', 'eyebrow', '这次先看哪里'))
+    head.append(el('h3', null, reading.ruling.name + ' · ' + reading.ruling.short))
+    head.append(el('p', 'guide-lead', guideLead(reading)))
+    readingGuide.append(head)
+
+    const list = el('ol', 'guide-list')
+    reading.ruling.selections.forEach((selection, index) => {
+      const item = el('li', 'guide-item')
+      item.append(el('span', 'guide-order', String(index + 1)))
+      item.append(el('span', 'guide-source', selection.source === 'bian' ? '变卦' : '本卦'))
+      const label = selectionLabel(selection)
+      item.append(el('strong', 'guide-label', label))
+      if (label !== selection.kind) item.append(el('span', 'guide-kind', selection.kind))
+      item.append(el('span', 'guide-role' + (selection.primary ? '' : ' is-secondary'), selection.primary ? '主读' : '参读'))
+      const jump = el('button', 'inline-jump', '原文')
+      jump.type = 'button'
+      jump.dataset.gua = String(selection.guaNumber)
+      jump.dataset.target = selectionTarget(selection)
+      jump.setAttribute('aria-label', `在原文中查看${selection.label}`)
+      item.append(jump)
+      list.append(item)
+    })
+    readingGuide.append(list)
+
+    const actions = el('div', 'guide-actions')
+    const see = el('button', 'ghost-btn', '看取辞 ↓')
+    see.type = 'button'
+    see.dataset.readingAction = 'rules'
+    const ask = el('button', 'ghost-btn', '问 AI 帮读')
+    ask.type = 'button'
+    ask.dataset.readingAction = 'ask'
+    actions.append(see, ask)
+    readingGuide.append(actions)
+    readingGuide.append(
+      el('p', 'guide-note', '不用把本卦、变卦的每一句都读完：先读上面列出的卦辞/爻辞，其余是供对照的。'),
     )
+  }
+
+  function renderHexPair(reading) {
+    const cards = [makeHexCard(reading.ben, 'ben', reading)]
+    if (reading.changed) cards.push(makeHexCard(reading.bian, 'bian', reading))
+    hexPair.classList.toggle('is-single', !reading.changed)
+    hexPair.replaceChildren(...cards)
   }
 
   function selectionTarget(selection) {
     if (selection.kind === '用辞') return 'special'
     if (selection.pos) return `line-${selection.pos}`
     return 'gua'
+  }
+
+  function selectionLabel(selection) {
+    const hex = engine.byNumber.get(selection.guaNumber)
+    if (hex) {
+      if (selection.pos) {
+        const line = hex.lines[selection.pos - 1]
+        if (line) return line.name
+      }
+      if (selection.kind === '用辞' && hex.special) return hex.special.name
+      if (selection.kind === '卦辞') return '卦辞'
+    }
+    return selection.label.replace(/^(本卦|变卦)/, '')
   }
 
   function renderRuling(reading) {
@@ -4155,15 +4659,17 @@ body.annotations-off .annotation-credit {
     ruling.append(head)
 
     const list = el('div', 'ruling-list')
-    reading.ruling.selections.forEach((selection) => {
+    reading.ruling.selections.forEach((selection, index) => {
       const card = el('article', 'ruling-card' + (selection.primary ? ' is-primary' : ''))
       const cardHead = el('div', 'ruling-card-head')
+      cardHead.append(el('span', 'ruling-order', String(index + 1)))
       const source = selection.source === 'bian' ? '变卦' : '本卦'
       cardHead.append(el('span', 'source-tag', source))
-      const displayLabel = selection.label.replace(/^(本卦|变卦)/, '')
+      const displayLabel = selectionLabel(selection)
       cardHead.append(el('span', 'ruling-label', displayLabel))
+      if (displayLabel !== selection.kind) cardHead.append(el('span', 'ruling-kind', selection.kind))
       cardHead.append(
-        el('span', 'role-tag' + (selection.primary ? '' : ' is-secondary'), selection.primary ? '主' : '参'),
+        el('span', 'role-tag' + (selection.primary ? '' : ' is-secondary'), selection.primary ? '主读' : '参读'),
       )
       card.append(cardHead)
 
@@ -4831,7 +5337,7 @@ body.annotations-off .annotation-credit {
     parts.push('')
     reading.ruling.selections.forEach((selection) => {
       const source = selection.source === 'bian' ? '变卦' : '本卦'
-      const label = selection.label.replace(/^(本卦|变卦)/, '')
+      const label = selectionLabel(selection)
       parts.push(`【${source} ${label}】`)
       parts.push(selection.text)
       if (selection.xiang) {
@@ -4861,31 +5367,90 @@ body.annotations-off .annotation-credit {
     return ok
   }
 
-  async function copyReading() {
-    if (!state.reading) return
-    const text = buildCopyText(state.reading)
+  async function copyText(text) {
+    if (!text) return false
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text)
-      } else if (!fallbackCopy(text)) {
-        throw new Error('copy failed')
+        return true
       }
+    } catch (error) {
+      // Use the local fallback below.
+    }
+    return fallbackCopy(text)
+  }
+
+  async function copyReading() {
+    if (!state.reading) return
+    const text = buildCopyText(state.reading)
+    const ok = await copyText(text)
+    if (ok) {
       copyBtn.textContent = '已复制'
       showToast('卦象与取辞已复制')
       window.setTimeout(() => {
         copyBtn.textContent = '复制结果'
       }, 1800)
-    } catch (error) {
-      if (fallbackCopy(text)) {
-        copyBtn.textContent = '已复制'
-        showToast('卦象与取辞已复制')
-        window.setTimeout(() => {
-          copyBtn.textContent = '复制结果'
-        }, 1800)
-      } else {
-        showToast('复制没有成功，请手动选择文字')
-      }
+    } else {
+      showToast('复制没有成功，请手动选择文字')
     }
+  }
+
+  function buildAskPrompt() {
+    const reading = state.reading
+    if (!reading) return ''
+    const question = askQuestion && askQuestion.value.trim()
+    const parts = []
+    parts.push('我想请你用简体中文，结合《周易》原文，帮我把这一卦讲明白。')
+    parts.push('')
+    parts.push(`占得：本卦「${reading.ben.fullName}」` + (reading.changed ? `，变卦「${reading.bian.fullName}」` : '，六爻皆静'))
+    const moving = reading.lines.filter((line) => line.moving).map((line) => line.name)
+    parts.push(moving.length ? `动爻：${moving.join('、')}` : '动爻：无')
+    parts.push(`取辞规则：${reading.ruling.name}——${reading.ruling.short}。${reading.ruling.detail}`)
+    parts.push('')
+    parts.push('这次按朱子《考变占》只看以下内容：')
+    reading.ruling.selections.forEach((selection, index) => {
+      const source = selection.source === 'bian' ? '变卦' : '本卦'
+      const label = selectionLabel(selection)
+      const role = selection.primary ? '主读' : '参读'
+      const kind = label === selection.kind ? '' : ' ' + selection.kind
+      parts.push(`${index + 1}. ${source} ${label}${kind}（${role}）`)
+      parts.push(selection.text)
+      if (selection.xiang) {
+        parts.push(`${selection.kind === '爻辞' ? '小象' : '象'}曰：${selection.xiang}`)
+      }
+      parts.push('')
+    })
+    parts.push('本应用另有朱熹《周易本义》古注，但这里只提供原文和取辞，避免给你过多材料。')
+    parts.push('')
+    parts.push(`我的具体问题：${question || '请先告诉我这一卦在说什么，以及我该怎样理解。'}`)
+    parts.push('')
+    parts.push('请按三点回答：')
+    parts.push('1. 用现代白话解释本卦和变卦的大意；')
+    parts.push('2. 说明为什么按朱子法取这些卦辞/爻辞，不要改换成别的爻；')
+    parts.push('3. 结合我的问题，给一个不绝对化的参考，并指出哪些只是你的推测。')
+    parts.push('如果原文没有依据，请直接说不知道，不要编造卦爻辞、古注或现代译注。')
+    return parts.join('\n')
+  }
+
+  function openDialog(dialog) {
+    if (!dialog) return
+    if (typeof dialog.showModal === 'function') dialog.showModal()
+    else dialog.setAttribute('open', '')
+  }
+
+  function openAskDialog() {
+    if (!state.reading || !askDialog) return
+    if (askPrompt) askPrompt.value = buildAskPrompt()
+    openDialog(askDialog)
+  }
+
+  async function openAskProvider(provider) {
+    if (!askPrompt) return
+    const text = askPrompt.value.trim()
+    const url = provider === 'doubao' ? 'https://www.doubao.com/chat/' : 'https://chat.deepseek.com/'
+    window.open(url, '_blank', 'noopener,noreferrer')
+    const ok = await copyText(text)
+    showToast(ok ? '提示词已复制，粘贴到对话框里发送' : '已打开网页；复制失败，请手动选择上方内容')
   }
 
   function showToast(message) {
@@ -4904,6 +5469,24 @@ body.annotations-off .annotation-credit {
     if (choice) setMethod(choice.dataset.method)
   })
   copyBtn.addEventListener('click', copyReading)
+  helpBtn.addEventListener('click', () => openDialog(helpDialog))
+  closeHelp.addEventListener('click', () => helpDialog.close())
+  helpDialog.addEventListener('click', (event) => {
+    if (event.target === helpDialog) helpDialog.close()
+  })
+  closeAsk.addEventListener('click', () => askDialog.close())
+  askDialog.addEventListener('click', (event) => {
+    if (event.target === askDialog) askDialog.close()
+  })
+  askQuestion.addEventListener('input', () => {
+    if (askDialog.open) askPrompt.value = buildAskPrompt()
+  })
+  askDeepseek.addEventListener('click', () => openAskProvider('deepseek'))
+  askDoubao.addEventListener('click', () => openAskProvider('doubao'))
+  askCopy.addEventListener('click', async () => {
+    const ok = await copyText(askPrompt.value)
+    showToast(ok ? '已复制' : '复制失败，请手动选择上方内容')
+  })
   methodBtn.addEventListener('click', () => {
     if (typeof methodDialog.showModal === 'function') methodDialog.showModal()
     else methodDialog.setAttribute('open', '')
@@ -4957,6 +5540,16 @@ body.annotations-off .annotation-credit {
   })
 
   readingView.addEventListener('click', (event) => {
+    const action = event.target.closest('[data-reading-action]')
+    if (action) {
+      if (action.dataset.readingAction === 'rules') {
+        const target = document.getElementById('ruling')
+        if (target) target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })
+      } else if (action.dataset.readingAction === 'ask') {
+        openAskDialog()
+      }
+      return
+    }
     const item = event.target.closest('[data-gua]')
     if (!item) return
     openGua(Number(item.dataset.gua), item.dataset.target || 'gua')

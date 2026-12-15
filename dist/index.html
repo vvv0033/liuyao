@@ -23,6 +23,7 @@
           </span>
         </div>
         <div class="top-actions">
+          <button class="text-btn" id="helpBtn" type="button">帮助</button>
           <button class="text-btn" id="methodBtn" type="button">筮法</button>
           <button class="text-btn" id="openLibrary" type="button" aria-controls="library" aria-expanded="false">
             <span class="library-btn-full">周易原文</span>
@@ -103,8 +104,18 @@
           </div>
         </header>
 
+        <section class="reading-guide" id="readingGuide" aria-label="这次先看哪里"></section>
         <div class="hex-pair" id="hexPair"></div>
         <section class="ruling" id="ruling" aria-labelledby="rulingTitle"></section>
+        <section class="reading-help" id="readingHelp" aria-label="看不懂时怎么办">
+          <h3>还是看不懂？</h3>
+          <p>古注是宋代原文，不是白话翻译。可以把这一卦交给 DeepSeek 或豆包，让它用现代白话解释；本应用只在本机整理要发送的内容，不会上传你的问题。</p>
+          <div class="reading-help-actions">
+            <button class="ghost-btn" type="button" data-reading-action="ask">问 AI 帮读</button>
+            <a class="ghost-btn" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a>
+          </div>
+          <p class="reading-help-note">AI 可能说错；请以原文和朱熹古注为准。中华书局版需自行购买或查阅，本应用没有内置其译注。</p>
+        </section>
 
         <footer class="reading-foot">
           <p>取辞依朱熹《易学启蒙 · 考变占》。动爻由老阳老阴变化，静爻不变。</p>
@@ -177,6 +188,60 @@
         <li><span>六爻皆动</span>乾用九、坤用六，余卦占变卦卦辞</li>
       </ol>
       <p class="dialog-note">取辞依朱熹《易学启蒙 · 考变占》。经传原文与朱熹《本义》古注均属公有领域；中华书局等现代整理本的标点、注释、译文不在本应用中。</p>
+    </div>
+  </dialog>
+
+  <dialog class="method-dialog help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">帮 助</p>
+        <h2 id="helpTitle">怎么算一卦，怎么看结果</h2>
+      </div>
+      <button class="icon-btn" id="closeHelp" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <h3>三步</h3>
+      <ol class="help-steps">
+        <li><b>想清楚问题。</b>一次只问一件事，静心默念。占筮是参考，不是专业建议。</li>
+        <li><b>起卦。</b>首页下方选铜钱或蓍草，按六次，从下往上成一卦。铜钱一次一爻，蓍草一次自动完成三变、得一爻。</li>
+        <li><b>看结果。</b>先看结果页顶部的「这次先看哪里」，再看「变占」里列出的卦辞/爻辞；其余文字是供对照的，不用全部读。</li>
+      </ol>
+      <h3>结果页怎么看</h3>
+      <ul class="help-rules">
+        <li><span>六爻皆静</span>只看本卦卦辞</li>
+        <li><span>一爻动</span>只看本卦动爻爻辞</li>
+        <li><span>二爻动</span>本卦两动爻都看，以上爻为主</li>
+        <li><span>三爻动</span>本卦、变卦卦辞都看，以本卦为主</li>
+        <li><span>四爻动</span>看变卦里两个没动的爻，以下爻为主</li>
+        <li><span>五爻动</span>看变卦唯一没动的爻</li>
+        <li><span>六爻皆动</span>乾用九、坤用六，其余看变卦卦辞</li>
+      </ul>
+      <h3>看不懂怎么办</h3>
+      <p>右侧原文的古注是朱熹《周易本义》，不是白话翻译。结果页点「问 AI 帮读」，可以输入你的问题，复制一段整理好的说明，再打开 DeepSeek 或豆包请它解释。AI 可能说错，请以原文和古注为准。</p>
+      <p class="dialog-note">本应用不保存你的问题，也不会自动发送到任何服务。中华书局现代译注需自行购买或查阅；这里只提供官方图书页链接，不内置其译注。 <a href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a></p>
+    </div>
+  </dialog>
+
+  <dialog class="method-dialog ask-dialog" id="askDialog" aria-labelledby="askTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">问 AI 帮读</p>
+        <h2 id="askTitle">把这一卦问清楚</h2>
+      </div>
+      <button class="icon-btn" id="closeAsk" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <p>先写下你想问的事；下面的提示词会自动更新。点按钮会复制提示词并打开第三方免费模型，你粘贴到对话框里发送即可。本应用不会上传你的内容。</p>
+      <label class="ask-label" for="askQuestion">你想问什么？</label>
+      <textarea id="askQuestion" rows="2" placeholder="例如：我最近该不该换工作？"></textarea>
+      <label class="ask-label" for="askPrompt">发给 AI 的内容（可修改）</label>
+      <textarea id="askPrompt" rows="12"></textarea>
+      <div class="ask-actions">
+        <button class="ghost-btn" id="askDeepseek" type="button">复制并打开 DeepSeek ↗</button>
+        <button class="ghost-btn" id="askDoubao" type="button">复制并打开豆包 ↗</button>
+        <button class="ghost-btn" id="askCopy" type="button">仅复制</button>
+      </div>
+      <p class="dialog-note">DeepSeek 和豆包是第三方服务，可能需要注册或登录；它们如何处理内容以其自身规则为准。AI 生成内容可能有误，请以原文和古注为准。</p>
     </div>
   </dialog>
 

@@ -63,6 +63,17 @@
   const ruling = $('#ruling')
   const restartBtn = $('#restartBtn')
   const copyBtn = $('#copyBtn')
+  const readingGuide = $('#readingGuide')
+  const helpBtn = $('#helpBtn')
+  const helpDialog = $('#helpDialog')
+  const closeHelp = $('#closeHelp')
+  const askDialog = $('#askDialog')
+  const closeAsk = $('#closeAsk')
+  const askQuestion = $('#askQuestion')
+  const askPrompt = $('#askPrompt')
+  const askDeepseek = $('#askDeepseek')
+  const askDoubao = $('#askDoubao')
+  const askCopy = $('#askCopy')
   const openLibraryBtn = $('#openLibrary')
   const openLibraryResult = $('#openLibraryResult')
   const closeLibraryBtn = $('#closeLibrary')
@@ -564,6 +575,7 @@
       reading.ruling.short +
       (movingNames.length ? ' · 动爻 ' + movingNames.join('、') : '')
 
+    renderGuide(reading)
     renderHexPair(reading)
     renderRuling(reading)
     copyBtn.disabled = false
@@ -588,8 +600,8 @@
     return wrap
   }
 
-  function addTextRow(parent, label, text, guaNumber, target) {
-    const row = el('div', 'text-row')
+  function addTextRow(parent, label, text, guaNumber, target, picked) {
+    const row = el('div', 'text-row' + (picked ? ' is-picked' : ''))
     const dt = el('dt', null, label)
     const dd = el('dd')
     dd.append(document.createTextNode(text))
@@ -604,11 +616,15 @@
   }
 
   function makeHexCard(hex, role, reading) {
+    const picks = reading.ruling.selections.filter(
+      (selection) => selection.guaNumber === hex.number && selection.source === role,
+    )
     const card = el('article', 'hex-card' + (role === 'bian' ? ' is-bian' : ''))
     card.dataset.glyph = hex.symbol
 
     const head = el('div', 'hex-card-head')
     head.append(el('span', 'hex-tag', role === 'ben' ? '本卦' : '变卦'))
+    if (picks.length) head.append(el('span', 'hex-pick-tag', '本次取辞'))
     head.append(el('span', 'hex-number', `第 ${pad2(hex.number)} 卦`))
     card.append(head)
 
@@ -638,14 +654,27 @@
     card.append(drawCardLines(hex, marks))
 
     const textBox = el('dl', 'hex-text')
-    addTextRow(textBox, '卦辞', hex.guaCi, hex.number, 'gua')
+    const guaPicked = picks.some((selection) => selectionTarget(selection) === 'gua')
+    addTextRow(textBox, '卦辞', hex.guaCi, hex.number, 'gua', guaPicked)
     addTextRow(textBox, '彖曰', hex.tuan, hex.number, 'tuan')
     addTextRow(textBox, '象曰', hex.daXiang, hex.number, 'xiang')
     card.append(textBox)
 
+    if (picks.length) {
+      const pickText = picks
+        .map((selection) => {
+          const label = selectionLabel(selection)
+          const kind = label === selection.kind ? '' : ' ' + selection.kind
+          return `${label}${kind}${selection.primary ? '（主读）' : '（参读）'}`
+        })
+        .join('、')
+      card.append(el('p', 'hex-picks', '本次看：' + pickText))
+    }
+
     const foot = el('div', 'card-foot')
     let note
-    if (!reading.changed) note = '六爻皆静，变卦同本卦'
+    if (!picks.length) note = '本次不取辞，供对照'
+    else if (!reading.changed) note = '六爻皆静'
     else if (role === 'bian') note = '由本卦动爻变来'
     else note = `${reading.moving.length} 爻动`
     foot.append(el('span', 'static-note', note))
@@ -660,17 +689,83 @@
     return card
   }
 
-  function renderHexPair(reading) {
-    hexPair.replaceChildren(
-      makeHexCard(reading.ben, 'ben', reading),
-      makeHexCard(reading.bian, 'bian', reading),
+  function guideLead(reading) {
+    const n = reading.moving.length
+    if (n === 0) return '六爻皆静：只看本卦卦辞，变卦不用看。'
+    if (n === 1) return '一个动爻：只看本卦这一个动爻，变卦只作对照。'
+    if (n === 2) return '两个动爻：本卦两个动爻都看，以上爻为主；变卦不取辞。'
+    if (n === 3) return '三个动爻：本卦和变卦的卦辞都看，以本卦为主。'
+    if (n === 4) return '四个动爻：看变卦里两个没动的爻，以下爻为主。'
+    if (n === 5) return '五个动爻：看变卦唯一没动的爻。'
+    return '六爻全动：乾看用九、坤看用六，其余看变卦卦辞。'
+  }
+
+  function renderGuide(reading) {
+    if (!readingGuide) return
+    readingGuide.replaceChildren()
+    const head = el('div', 'guide-head')
+    head.append(el('p', 'eyebrow', '这次先看哪里'))
+    head.append(el('h3', null, reading.ruling.name + ' · ' + reading.ruling.short))
+    head.append(el('p', 'guide-lead', guideLead(reading)))
+    readingGuide.append(head)
+
+    const list = el('ol', 'guide-list')
+    reading.ruling.selections.forEach((selection, index) => {
+      const item = el('li', 'guide-item')
+      item.append(el('span', 'guide-order', String(index + 1)))
+      item.append(el('span', 'guide-source', selection.source === 'bian' ? '变卦' : '本卦'))
+      const label = selectionLabel(selection)
+      item.append(el('strong', 'guide-label', label))
+      if (label !== selection.kind) item.append(el('span', 'guide-kind', selection.kind))
+      item.append(el('span', 'guide-role' + (selection.primary ? '' : ' is-secondary'), selection.primary ? '主读' : '参读'))
+      const jump = el('button', 'inline-jump', '原文')
+      jump.type = 'button'
+      jump.dataset.gua = String(selection.guaNumber)
+      jump.dataset.target = selectionTarget(selection)
+      jump.setAttribute('aria-label', `在原文中查看${selection.label}`)
+      item.append(jump)
+      list.append(item)
+    })
+    readingGuide.append(list)
+
+    const actions = el('div', 'guide-actions')
+    const see = el('button', 'ghost-btn', '看取辞 ↓')
+    see.type = 'button'
+    see.dataset.readingAction = 'rules'
+    const ask = el('button', 'ghost-btn', '问 AI 帮读')
+    ask.type = 'button'
+    ask.dataset.readingAction = 'ask'
+    actions.append(see, ask)
+    readingGuide.append(actions)
+    readingGuide.append(
+      el('p', 'guide-note', '不用把本卦、变卦的每一句都读完：先读上面列出的卦辞/爻辞，其余是供对照的。'),
     )
+  }
+
+  function renderHexPair(reading) {
+    const cards = [makeHexCard(reading.ben, 'ben', reading)]
+    if (reading.changed) cards.push(makeHexCard(reading.bian, 'bian', reading))
+    hexPair.classList.toggle('is-single', !reading.changed)
+    hexPair.replaceChildren(...cards)
   }
 
   function selectionTarget(selection) {
     if (selection.kind === '用辞') return 'special'
     if (selection.pos) return `line-${selection.pos}`
     return 'gua'
+  }
+
+  function selectionLabel(selection) {
+    const hex = engine.byNumber.get(selection.guaNumber)
+    if (hex) {
+      if (selection.pos) {
+        const line = hex.lines[selection.pos - 1]
+        if (line) return line.name
+      }
+      if (selection.kind === '用辞' && hex.special) return hex.special.name
+      if (selection.kind === '卦辞') return '卦辞'
+    }
+    return selection.label.replace(/^(本卦|变卦)/, '')
   }
 
   function renderRuling(reading) {
@@ -692,15 +787,17 @@
     ruling.append(head)
 
     const list = el('div', 'ruling-list')
-    reading.ruling.selections.forEach((selection) => {
+    reading.ruling.selections.forEach((selection, index) => {
       const card = el('article', 'ruling-card' + (selection.primary ? ' is-primary' : ''))
       const cardHead = el('div', 'ruling-card-head')
+      cardHead.append(el('span', 'ruling-order', String(index + 1)))
       const source = selection.source === 'bian' ? '变卦' : '本卦'
       cardHead.append(el('span', 'source-tag', source))
-      const displayLabel = selection.label.replace(/^(本卦|变卦)/, '')
+      const displayLabel = selectionLabel(selection)
       cardHead.append(el('span', 'ruling-label', displayLabel))
+      if (displayLabel !== selection.kind) cardHead.append(el('span', 'ruling-kind', selection.kind))
       cardHead.append(
-        el('span', 'role-tag' + (selection.primary ? '' : ' is-secondary'), selection.primary ? '主' : '参'),
+        el('span', 'role-tag' + (selection.primary ? '' : ' is-secondary'), selection.primary ? '主读' : '参读'),
       )
       card.append(cardHead)
 
@@ -1368,7 +1465,7 @@
     parts.push('')
     reading.ruling.selections.forEach((selection) => {
       const source = selection.source === 'bian' ? '变卦' : '本卦'
-      const label = selection.label.replace(/^(本卦|变卦)/, '')
+      const label = selectionLabel(selection)
       parts.push(`【${source} ${label}】`)
       parts.push(selection.text)
       if (selection.xiang) {
@@ -1398,31 +1495,90 @@
     return ok
   }
 
-  async function copyReading() {
-    if (!state.reading) return
-    const text = buildCopyText(state.reading)
+  async function copyText(text) {
+    if (!text) return false
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text)
-      } else if (!fallbackCopy(text)) {
-        throw new Error('copy failed')
+        return true
       }
+    } catch (error) {
+      // Use the local fallback below.
+    }
+    return fallbackCopy(text)
+  }
+
+  async function copyReading() {
+    if (!state.reading) return
+    const text = buildCopyText(state.reading)
+    const ok = await copyText(text)
+    if (ok) {
       copyBtn.textContent = '已复制'
       showToast('卦象与取辞已复制')
       window.setTimeout(() => {
         copyBtn.textContent = '复制结果'
       }, 1800)
-    } catch (error) {
-      if (fallbackCopy(text)) {
-        copyBtn.textContent = '已复制'
-        showToast('卦象与取辞已复制')
-        window.setTimeout(() => {
-          copyBtn.textContent = '复制结果'
-        }, 1800)
-      } else {
-        showToast('复制没有成功，请手动选择文字')
-      }
+    } else {
+      showToast('复制没有成功，请手动选择文字')
     }
+  }
+
+  function buildAskPrompt() {
+    const reading = state.reading
+    if (!reading) return ''
+    const question = askQuestion && askQuestion.value.trim()
+    const parts = []
+    parts.push('我想请你用简体中文，结合《周易》原文，帮我把这一卦讲明白。')
+    parts.push('')
+    parts.push(`占得：本卦「${reading.ben.fullName}」` + (reading.changed ? `，变卦「${reading.bian.fullName}」` : '，六爻皆静'))
+    const moving = reading.lines.filter((line) => line.moving).map((line) => line.name)
+    parts.push(moving.length ? `动爻：${moving.join('、')}` : '动爻：无')
+    parts.push(`取辞规则：${reading.ruling.name}——${reading.ruling.short}。${reading.ruling.detail}`)
+    parts.push('')
+    parts.push('这次按朱子《考变占》只看以下内容：')
+    reading.ruling.selections.forEach((selection, index) => {
+      const source = selection.source === 'bian' ? '变卦' : '本卦'
+      const label = selectionLabel(selection)
+      const role = selection.primary ? '主读' : '参读'
+      const kind = label === selection.kind ? '' : ' ' + selection.kind
+      parts.push(`${index + 1}. ${source} ${label}${kind}（${role}）`)
+      parts.push(selection.text)
+      if (selection.xiang) {
+        parts.push(`${selection.kind === '爻辞' ? '小象' : '象'}曰：${selection.xiang}`)
+      }
+      parts.push('')
+    })
+    parts.push('本应用另有朱熹《周易本义》古注，但这里只提供原文和取辞，避免给你过多材料。')
+    parts.push('')
+    parts.push(`我的具体问题：${question || '请先告诉我这一卦在说什么，以及我该怎样理解。'}`)
+    parts.push('')
+    parts.push('请按三点回答：')
+    parts.push('1. 用现代白话解释本卦和变卦的大意；')
+    parts.push('2. 说明为什么按朱子法取这些卦辞/爻辞，不要改换成别的爻；')
+    parts.push('3. 结合我的问题，给一个不绝对化的参考，并指出哪些只是你的推测。')
+    parts.push('如果原文没有依据，请直接说不知道，不要编造卦爻辞、古注或现代译注。')
+    return parts.join('\n')
+  }
+
+  function openDialog(dialog) {
+    if (!dialog) return
+    if (typeof dialog.showModal === 'function') dialog.showModal()
+    else dialog.setAttribute('open', '')
+  }
+
+  function openAskDialog() {
+    if (!state.reading || !askDialog) return
+    if (askPrompt) askPrompt.value = buildAskPrompt()
+    openDialog(askDialog)
+  }
+
+  async function openAskProvider(provider) {
+    if (!askPrompt) return
+    const text = askPrompt.value.trim()
+    const url = provider === 'doubao' ? 'https://www.doubao.com/chat/' : 'https://chat.deepseek.com/'
+    window.open(url, '_blank', 'noopener,noreferrer')
+    const ok = await copyText(text)
+    showToast(ok ? '提示词已复制，粘贴到对话框里发送' : '已打开网页；复制失败，请手动选择上方内容')
   }
 
   function showToast(message) {
@@ -1441,6 +1597,24 @@
     if (choice) setMethod(choice.dataset.method)
   })
   copyBtn.addEventListener('click', copyReading)
+  helpBtn.addEventListener('click', () => openDialog(helpDialog))
+  closeHelp.addEventListener('click', () => helpDialog.close())
+  helpDialog.addEventListener('click', (event) => {
+    if (event.target === helpDialog) helpDialog.close()
+  })
+  closeAsk.addEventListener('click', () => askDialog.close())
+  askDialog.addEventListener('click', (event) => {
+    if (event.target === askDialog) askDialog.close()
+  })
+  askQuestion.addEventListener('input', () => {
+    if (askDialog.open) askPrompt.value = buildAskPrompt()
+  })
+  askDeepseek.addEventListener('click', () => openAskProvider('deepseek'))
+  askDoubao.addEventListener('click', () => openAskProvider('doubao'))
+  askCopy.addEventListener('click', async () => {
+    const ok = await copyText(askPrompt.value)
+    showToast(ok ? '已复制' : '复制失败，请手动选择上方内容')
+  })
   methodBtn.addEventListener('click', () => {
     if (typeof methodDialog.showModal === 'function') methodDialog.showModal()
     else methodDialog.setAttribute('open', '')
@@ -1494,6 +1668,16 @@
   })
 
   readingView.addEventListener('click', (event) => {
+    const action = event.target.closest('[data-reading-action]')
+    if (action) {
+      if (action.dataset.readingAction === 'rules') {
+        const target = document.getElementById('ruling')
+        if (target) target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })
+      } else if (action.dataset.readingAction === 'ask') {
+        openAskDialog()
+      }
+      return
+    }
     const item = event.target.closest('[data-gua]')
     if (!item) return
     openGua(Number(item.dataset.gua), item.dataset.target || 'gua')
