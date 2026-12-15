@@ -109,9 +109,9 @@
         <section class="ruling" id="ruling" aria-labelledby="rulingTitle"></section>
         <section class="reading-help" id="readingHelp" aria-label="看不懂时怎么办">
           <h3>还是看不懂？</h3>
-          <p>古注是宋代原文，不是白话翻译。可以把这一卦交给 DeepSeek 或豆包，让它用现代白话解释；本应用只在本机整理要发送的内容，不会上传你的问题。</p>
+          <p>古注是宋代原文，不是白话翻译。应用可以在本机生成一段提示词；复制后，你自行粘贴到常用的 AI 模型里请它解释。本应用不连接 AI，也不上传你的问题。</p>
           <div class="reading-help-actions">
-            <button class="ghost-btn" type="button" data-reading-action="ask">问 AI 帮读</button>
+            <button class="ghost-btn" type="button" data-reading-action="ask">生成 AI 提示词</button>
             <a class="ghost-btn arrow-out" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页</a>
           </div>
           <p class="reading-help-note">AI 可能说错；请以原文和朱熹古注为准。中华书局版需自行购买或查阅，本应用没有内置其译注。</p>
@@ -217,7 +217,7 @@
         <li><span>六爻皆动</span>乾用九、坤用六，其余看变卦卦辞</li>
       </ul>
       <h3>看不懂怎么办</h3>
-      <p>右侧原文的古注是朱熹《周易本义》，不是白话翻译。结果页点「问 AI 帮读」，可以输入你的问题，复制一段整理好的说明，再打开 DeepSeek 或豆包请它解释。AI 可能说错，请以原文和古注为准。</p>
+      <p>右侧原文的古注是朱熹《周易本义》，不是白话翻译。结果页点「生成 AI 提示词」，可以输入你的问题，复制一段整理好的说明，再自行粘贴到你常用的 AI 模型里请它解释。AI 可能说错，请以原文和古注为准。</p>
       <p class="dialog-note">本应用不保存你的问题，也不会自动发送到任何服务。中华书局现代译注需自行购买或查阅；这里只提供官方图书页链接，不内置其译注。 <a class="arrow-out" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页</a></p>
     </div>
   </dialog>
@@ -225,23 +225,21 @@
   <dialog class="method-dialog ask-dialog" id="askDialog" aria-labelledby="askTitle">
     <div class="dialog-head">
       <div>
-        <p class="eyebrow">问 AI 帮读</p>
+        <p class="eyebrow">AI 提示词</p>
         <h2 id="askTitle">把这一卦问清楚</h2>
       </div>
       <button class="icon-btn" id="closeAsk" type="button" aria-label="关闭">×</button>
     </div>
     <div class="dialog-body">
-      <p>先写下你想问的事；下面的提示词会自动更新。点按钮会复制提示词并打开第三方免费模型，你粘贴到对话框里发送即可。本应用不会上传你的内容。</p>
+      <p>先写下你想问的事；下面的提示词会自动更新。复制提示词后，自行打开你常用的 AI 模型，粘贴到对话框里发送即可。本应用不连接任何 AI 服务，也不会上传你的内容。</p>
       <label class="ask-label" for="askQuestion">你想问什么？</label>
       <textarea id="askQuestion" rows="2" placeholder="例如：我最近该不该换工作？"></textarea>
       <label class="ask-label" for="askPrompt">发给 AI 的内容（可修改）</label>
       <textarea id="askPrompt" rows="12"></textarea>
       <div class="ask-actions">
-        <button class="ghost-btn arrow-out" id="askDeepseek" type="button">复制并打开 DeepSeek</button>
-        <button class="ghost-btn arrow-out" id="askDoubao" type="button">复制并打开豆包</button>
-        <button class="ghost-btn" id="askCopy" type="button">仅复制</button>
+        <button class="ghost-btn" id="askCopy" type="button">复制提示词</button>
       </div>
-      <p class="dialog-note">DeepSeek 和豆包是第三方服务，可能需要注册或登录；它们如何处理内容以其自身规则为准。AI 生成内容可能有误，请以原文和古注为准。</p>
+      <p class="dialog-note">本应用不连接任何 AI 服务。你把提示词粘贴给哪个模型、模型如何处理内容，以你选择的模型及其自身规则为准。AI 生成内容可能有误，请以原文和古注为准。</p>
     </div>
   </dialog>
 

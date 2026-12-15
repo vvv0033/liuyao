@@ -71,8 +71,6 @@
   const closeAsk = $('#closeAsk')
   const askQuestion = $('#askQuestion')
   const askPrompt = $('#askPrompt')
-  const askDeepseek = $('#askDeepseek')
-  const askDoubao = $('#askDoubao')
   const askCopy = $('#askCopy')
   const openLibraryBtn = $('#openLibrary')
   const openLibraryResult = $('#openLibraryResult')
@@ -732,7 +730,7 @@
     const see = el('button', 'ghost-btn arrow-down', '看取辞')
     see.type = 'button'
     see.dataset.readingAction = 'rules'
-    const ask = el('button', 'ghost-btn', '问 AI 帮读')
+    const ask = el('button', 'ghost-btn', '生成 AI 提示词')
     ask.type = 'button'
     ask.dataset.readingAction = 'ask'
     actions.append(see, ask)
@@ -1548,15 +1546,20 @@
       }
       parts.push('')
     })
-    parts.push('本应用另有朱熹《周易本义》古注，但这里只提供原文和取辞，避免给你过多材料。')
-    parts.push('')
     parts.push(`我的具体问题：${question || '请先告诉我这一卦在说什么，以及我该怎样理解。'}`)
     parts.push('')
-    parts.push('请按三点回答：')
-    parts.push('1. 用现代白话解释本卦和变卦的大意；')
-    parts.push('2. 说明为什么按朱子法取这些卦辞/爻辞，不要改换成别的爻；')
-    parts.push('3. 结合我的问题，给一个不绝对化的参考，并指出哪些只是你的推测。')
-    parts.push('如果原文没有依据，请直接说不知道，不要编造卦爻辞、古注或现代译注。')
+    parts.push('请严格按下面的顺序回答，不要先讲背景或科普：')
+    parts.push('')
+    parts.push('一、先给结论')
+    parts.push('针对我的问题，先直白说出这一卦最可能的结果或倾向；如果依据不足，直接说“无法确定”或给出最可能的判断，不要只说“要看情况”。')
+    parts.push('')
+    parts.push('二、再说为什么')
+    parts.push('只依据上面给出的本卦、变卦、动爻、取辞和卦爻辞，逐条说明结论的依据：哪一条是主要依据，哪一条是限制或反例。不要改看别的卦辞/爻辞，不要编造原文。')
+    parts.push('')
+    parts.push('三、最后科普')
+    parts.push('用几句话向新手解释这次看卦的小知识：为什么按朱子法看这一条，本卦和变卦是什么关系。')
+    parts.push('')
+    parts.push('最后提醒：占卜不是专业建议；如果原文依据不足，请直接说明，不要把推测说成定论。')
     return parts.join('\n')
   }
 
@@ -1570,15 +1573,6 @@
     if (!state.reading || !askDialog) return
     if (askPrompt) askPrompt.value = buildAskPrompt()
     openDialog(askDialog)
-  }
-
-  async function openAskProvider(provider) {
-    if (!askPrompt) return
-    const text = askPrompt.value.trim()
-    const url = provider === 'doubao' ? 'https://www.doubao.com/chat/' : 'https://chat.deepseek.com/'
-    window.open(url, '_blank', 'noopener,noreferrer')
-    const ok = await copyText(text)
-    showToast(ok ? '提示词已复制，粘贴到对话框里发送' : '已打开网页；复制失败，请手动选择上方内容')
   }
 
   function showToast(message) {
@@ -1609,11 +1603,9 @@
   askQuestion.addEventListener('input', () => {
     if (askDialog.open) askPrompt.value = buildAskPrompt()
   })
-  askDeepseek.addEventListener('click', () => openAskProvider('deepseek'))
-  askDoubao.addEventListener('click', () => openAskProvider('doubao'))
   askCopy.addEventListener('click', async () => {
     const ok = await copyText(askPrompt.value)
-    showToast(ok ? '已复制' : '复制失败，请手动选择上方内容')
+    showToast(ok ? '提示词已复制，粘贴给你常用的 AI 模型' : '复制失败，请手动选择上方内容')
   })
   methodBtn.addEventListener('click', () => {
     if (typeof methodDialog.showModal === 'function') methodDialog.showModal()
