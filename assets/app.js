@@ -678,7 +678,7 @@
     else if (role === 'bian') note = '由本卦动爻变来'
     else note = `${reading.moving.length} 爻动`
     foot.append(el('span', 'static-note', note))
-    const open = el('button', 'card-open', '查看此卦原文 ↗')
+    const open = el('button', 'card-open arrow-out', '查看此卦原文')
     open.type = 'button'
     open.dataset.gua = String(hex.number)
     open.dataset.target = 'gua'
@@ -729,7 +729,7 @@
     readingGuide.append(list)
 
     const actions = el('div', 'guide-actions')
-    const see = el('button', 'ghost-btn', '看取辞 ↓')
+    const see = el('button', 'ghost-btn arrow-down', '看取辞')
     see.type = 'button'
     see.dataset.readingAction = 'rules'
     const ask = el('button', 'ghost-btn', '问 AI 帮读')
@@ -810,7 +810,7 @@
       }
 
       const action = el('div', 'ruling-action')
-      const jump = el('button', 'jump-btn', '在原文中查看 ↗')
+      const jump = el('button', 'jump-btn arrow-out', '在原文中查看')
       jump.type = 'button'
       jump.dataset.gua = String(selection.guaNumber)
       jump.dataset.target = selectionTarget(selection)
@@ -1030,7 +1030,7 @@
     reader.replaceChildren()
 
     const top = el('div', 'reader-top')
-    const back = el('button', 'reader-nav', '← 目录')
+    const back = el('button', 'reader-nav arrow-left', '目录')
     back.type = 'button'
     back.dataset.action = 'toc'
     top.append(back)
@@ -1148,14 +1148,14 @@
     }
 
     const end = el('div', 'reader-end')
-    const prevEnd = el('button', null, '← 上一卦')
+    const prevEnd = el('button', 'arrow-left', '上一卦')
     prevEnd.type = 'button'
     prevEnd.dataset.action = 'prev'
     prevEnd.disabled = number === 1
     const tocEnd = el('button', null, '回到目录')
     tocEnd.type = 'button'
     tocEnd.dataset.action = 'toc'
-    const nextEnd = el('button', null, '下一卦 →')
+    const nextEnd = el('button', 'arrow-right', '下一卦')
     nextEnd.type = 'button'
     nextEnd.dataset.action = 'next'
     nextEnd.disabled = number === 64
@@ -1174,7 +1174,7 @@
     reader.replaceChildren()
 
     const top = el('div', 'reader-top')
-    const back = el('button', 'reader-nav', '← 目录')
+    const back = el('button', 'reader-nav arrow-left', '目录')
     back.type = 'button'
     back.dataset.action = 'toc'
     top.append(back)
@@ -1230,14 +1230,14 @@
     })
 
     const end = el('div', 'reader-end')
-    const prevEnd = el('button', null, '← 上一篇')
+    const prevEnd = el('button', 'arrow-left', '上一篇')
     prevEnd.type = 'button'
     prevEnd.dataset.action = 'prev-app'
     prevEnd.disabled = index === 0
     const tocEnd = el('button', null, '回到目录')
     tocEnd.type = 'button'
     tocEnd.dataset.action = 'toc'
-    const nextEnd = el('button', null, '下一篇 →')
+    const nextEnd = el('button', 'arrow-right', '下一篇')
     nextEnd.type = 'button'
     nextEnd.dataset.action = 'next-app'
     nextEnd.disabled = index === data.appendices.length - 1

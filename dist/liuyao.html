@@ -893,6 +893,59 @@ button:disabled {
 }
 
 
+
+/* ------------------------------------------------------------- arrows */
+
+.arrow-left,
+.arrow-right,
+.arrow-down,
+.arrow-out {
+  display: inline-flex;
+  align-items: center;
+}
+
+.arrow-left::before,
+.arrow-right::after,
+.arrow-down::after,
+.arrow-out::after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 0;
+  background: currentColor;
+  opacity: 0.85;
+  -webkit-mask-image: var(--arrow-icon);
+  mask-image: var(--arrow-icon);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.arrow-left::before {
+  --arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 8H3M7 4L3 8l4 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  margin-right: 7px;
+}
+
+.arrow-right::after {
+  --arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  margin-left: 7px;
+}
+
+.arrow-down::after {
+  --arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3v10M4 9l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  margin-left: 7px;
+}
+
+.arrow-out::after {
+  --arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12L12 4M6 4h6v6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  margin-left: 7px;
+}
+
 /* ------------------------------------------------------------- benyi */
 
 .benyi-panel {
@@ -3292,7 +3345,7 @@ body.annotations-off .annotation-credit {
 
       <section class="reading-view" id="readingView" aria-labelledby="readingName" hidden>
         <header class="reading-head">
-          <button class="ghost-btn back-btn" id="restartBtn" type="button">← 再起一卦</button>
+          <button class="ghost-btn back-btn arrow-left" id="restartBtn" type="button">再起一卦</button>
           <div class="reading-title">
             <p class="eyebrow">占 得</p>
             <h2 id="readingName" tabindex="-1"></h2>
@@ -3312,7 +3365,7 @@ body.annotations-off .annotation-credit {
           <p>古注是宋代原文，不是白话翻译。可以把这一卦交给 DeepSeek 或豆包，让它用现代白话解释；本应用只在本机整理要发送的内容，不会上传你的问题。</p>
           <div class="reading-help-actions">
             <button class="ghost-btn" type="button" data-reading-action="ask">问 AI 帮读</button>
-            <a class="ghost-btn" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a>
+            <a class="ghost-btn arrow-out" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页</a>
           </div>
           <p class="reading-help-note">AI 可能说错；请以原文和朱熹古注为准。中华书局版需自行购买或查阅，本应用没有内置其译注。</p>
         </section>
@@ -3418,7 +3471,7 @@ body.annotations-off .annotation-credit {
       </ul>
       <h3>看不懂怎么办</h3>
       <p>右侧原文的古注是朱熹《周易本义》，不是白话翻译。结果页点「问 AI 帮读」，可以输入你的问题，复制一段整理好的说明，再打开 DeepSeek 或豆包请它解释。AI 可能说错，请以原文和古注为准。</p>
-      <p class="dialog-note">本应用不保存你的问题，也不会自动发送到任何服务。中华书局现代译注需自行购买或查阅；这里只提供官方图书页链接，不内置其译注。 <a href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a></p>
+      <p class="dialog-note">本应用不保存你的问题，也不会自动发送到任何服务。中华书局现代译注需自行购买或查阅；这里只提供官方图书页链接，不内置其译注。 <a class="arrow-out" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页</a></p>
     </div>
   </dialog>
 
@@ -3437,8 +3490,8 @@ body.annotations-off .annotation-credit {
       <label class="ask-label" for="askPrompt">发给 AI 的内容（可修改）</label>
       <textarea id="askPrompt" rows="12"></textarea>
       <div class="ask-actions">
-        <button class="ghost-btn" id="askDeepseek" type="button">复制并打开 DeepSeek ↗</button>
-        <button class="ghost-btn" id="askDoubao" type="button">复制并打开豆包 ↗</button>
+        <button class="ghost-btn arrow-out" id="askDeepseek" type="button">复制并打开 DeepSeek</button>
+        <button class="ghost-btn arrow-out" id="askDoubao" type="button">复制并打开豆包</button>
         <button class="ghost-btn" id="askCopy" type="button">仅复制</button>
       </div>
       <p class="dialog-note">DeepSeek 和豆包是第三方服务，可能需要注册或登录；它们如何处理内容以其自身规则为准。AI 生成内容可能有误，请以原文和古注为准。</p>
@@ -4550,7 +4603,7 @@ body.annotations-off .annotation-credit {
     else if (role === 'bian') note = '由本卦动爻变来'
     else note = `${reading.moving.length} 爻动`
     foot.append(el('span', 'static-note', note))
-    const open = el('button', 'card-open', '查看此卦原文 ↗')
+    const open = el('button', 'card-open arrow-out', '查看此卦原文')
     open.type = 'button'
     open.dataset.gua = String(hex.number)
     open.dataset.target = 'gua'
@@ -4601,7 +4654,7 @@ body.annotations-off .annotation-credit {
     readingGuide.append(list)
 
     const actions = el('div', 'guide-actions')
-    const see = el('button', 'ghost-btn', '看取辞 ↓')
+    const see = el('button', 'ghost-btn arrow-down', '看取辞')
     see.type = 'button'
     see.dataset.readingAction = 'rules'
     const ask = el('button', 'ghost-btn', '问 AI 帮读')
@@ -4682,7 +4735,7 @@ body.annotations-off .annotation-credit {
       }
 
       const action = el('div', 'ruling-action')
-      const jump = el('button', 'jump-btn', '在原文中查看 ↗')
+      const jump = el('button', 'jump-btn arrow-out', '在原文中查看')
       jump.type = 'button'
       jump.dataset.gua = String(selection.guaNumber)
       jump.dataset.target = selectionTarget(selection)
@@ -4902,7 +4955,7 @@ body.annotations-off .annotation-credit {
     reader.replaceChildren()
 
     const top = el('div', 'reader-top')
-    const back = el('button', 'reader-nav', '← 目录')
+    const back = el('button', 'reader-nav arrow-left', '目录')
     back.type = 'button'
     back.dataset.action = 'toc'
     top.append(back)
@@ -5020,14 +5073,14 @@ body.annotations-off .annotation-credit {
     }
 
     const end = el('div', 'reader-end')
-    const prevEnd = el('button', null, '← 上一卦')
+    const prevEnd = el('button', 'arrow-left', '上一卦')
     prevEnd.type = 'button'
     prevEnd.dataset.action = 'prev'
     prevEnd.disabled = number === 1
     const tocEnd = el('button', null, '回到目录')
     tocEnd.type = 'button'
     tocEnd.dataset.action = 'toc'
-    const nextEnd = el('button', null, '下一卦 →')
+    const nextEnd = el('button', 'arrow-right', '下一卦')
     nextEnd.type = 'button'
     nextEnd.dataset.action = 'next'
     nextEnd.disabled = number === 64
@@ -5046,7 +5099,7 @@ body.annotations-off .annotation-credit {
     reader.replaceChildren()
 
     const top = el('div', 'reader-top')
-    const back = el('button', 'reader-nav', '← 目录')
+    const back = el('button', 'reader-nav arrow-left', '目录')
     back.type = 'button'
     back.dataset.action = 'toc'
     top.append(back)
@@ -5102,14 +5155,14 @@ body.annotations-off .annotation-credit {
     })
 
     const end = el('div', 'reader-end')
-    const prevEnd = el('button', null, '← 上一篇')
+    const prevEnd = el('button', 'arrow-left', '上一篇')
     prevEnd.type = 'button'
     prevEnd.dataset.action = 'prev-app'
     prevEnd.disabled = index === 0
     const tocEnd = el('button', null, '回到目录')
     tocEnd.type = 'button'
     tocEnd.dataset.action = 'toc'
-    const nextEnd = el('button', null, '下一篇 →')
+    const nextEnd = el('button', 'arrow-right', '下一篇')
     nextEnd.type = 'button'
     nextEnd.dataset.action = 'next-app'
     nextEnd.disabled = index === data.appendices.length - 1

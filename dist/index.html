@@ -92,7 +92,7 @@
 
       <section class="reading-view" id="readingView" aria-labelledby="readingName" hidden>
         <header class="reading-head">
-          <button class="ghost-btn back-btn" id="restartBtn" type="button">← 再起一卦</button>
+          <button class="ghost-btn back-btn arrow-left" id="restartBtn" type="button">再起一卦</button>
           <div class="reading-title">
             <p class="eyebrow">占 得</p>
             <h2 id="readingName" tabindex="-1"></h2>
@@ -112,7 +112,7 @@
           <p>古注是宋代原文，不是白话翻译。可以把这一卦交给 DeepSeek 或豆包，让它用现代白话解释；本应用只在本机整理要发送的内容，不会上传你的问题。</p>
           <div class="reading-help-actions">
             <button class="ghost-btn" type="button" data-reading-action="ask">问 AI 帮读</button>
-            <a class="ghost-btn" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a>
+            <a class="ghost-btn arrow-out" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页</a>
           </div>
           <p class="reading-help-note">AI 可能说错；请以原文和朱熹古注为准。中华书局版需自行购买或查阅，本应用没有内置其译注。</p>
         </section>
@@ -218,7 +218,7 @@
       </ul>
       <h3>看不懂怎么办</h3>
       <p>右侧原文的古注是朱熹《周易本义》，不是白话翻译。结果页点「问 AI 帮读」，可以输入你的问题，复制一段整理好的说明，再打开 DeepSeek 或豆包请它解释。AI 可能说错，请以原文和古注为准。</p>
-      <p class="dialog-note">本应用不保存你的问题，也不会自动发送到任何服务。中华书局现代译注需自行购买或查阅；这里只提供官方图书页链接，不内置其译注。 <a href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页 ↗</a></p>
+      <p class="dialog-note">本应用不保存你的问题，也不会自动发送到任何服务。中华书局现代译注需自行购买或查阅；这里只提供官方图书页链接，不内置其译注。 <a class="arrow-out" href="http://www.zhbc.com.cn/zhsj/fg/book/bookinfo.html?bookid=40288596777a4227017abdc86c0a235b" target="_blank" rel="noopener noreferrer">中华书局《周易》图书页</a></p>
     </div>
   </dialog>
 
@@ -237,8 +237,8 @@
       <label class="ask-label" for="askPrompt">发给 AI 的内容（可修改）</label>
       <textarea id="askPrompt" rows="12"></textarea>
       <div class="ask-actions">
-        <button class="ghost-btn" id="askDeepseek" type="button">复制并打开 DeepSeek ↗</button>
-        <button class="ghost-btn" id="askDoubao" type="button">复制并打开豆包 ↗</button>
+        <button class="ghost-btn arrow-out" id="askDeepseek" type="button">复制并打开 DeepSeek</button>
+        <button class="ghost-btn arrow-out" id="askDoubao" type="button">复制并打开豆包</button>
         <button class="ghost-btn" id="askCopy" type="button">仅复制</button>
       </div>
       <p class="dialog-note">DeepSeek 和豆包是第三方服务，可能需要注册或登录；它们如何处理内容以其自身规则为准。AI 生成内容可能有误，请以原文和古注为准。</p>
